@@ -1,13 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import FaqLedger from '../components/FaqLedger.astro';
+import RelatedDivisions from '../components/RelatedDivisions.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
 import { SITE } from '../data/site';
+import { FAQS } from '../data/seo';
 ---
 
 <Layout
-  title="Financing - Toledo Pole Barns"
-  description="Let's explore financing options for your pole barn project with Toledo Pole Barns."
+  title="Pole Barn Financing Options & Estimator | Toledo Pole Barns"
+  description="Explore flexible pole barn financing options in Greater Toledo, OH. Estimate monthly payments for residential, commercial, agricultural, or concrete builds with Toledo Pole Barns."
   currentPath="/financing/"
+  ogImage="/images/financing/about-Amos.jpg"
+  ogImageAlt="Pole barn project financing consultation with Toledo Pole Barns"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Financing', path: '/financing/' },
+  ]}
+  faqs={FAQS.financing}
 >
   <!-- Editorial Financing Split Header -->
   <section class="border-b border-rule bg-paper">
@@ -46,6 +56,10 @@ import { SITE } from '../data/site';
         <img
           src="/images/financing/about-Amos.jpg"
           alt="Toledo Pole Barns Financing Consultation"
+          width="900"
+          height="900"
+          fetchpriority="high"
+          decoding="async"
           class="w-full h-full object-cover object-top"
         />
         <div class="absolute bottom-4 left-4 bg-steel/90 text-paper px-3.5 py-2 border border-rule-dark font-mono text-[10px] uppercase tracking-[0.1em]">
@@ -181,6 +195,41 @@ import { SITE } from '../data/site';
       </div>
     </div>
   </section>
+
+  <!-- 3-Step Transparent Financing Process -->
+  <section class="border-b border-rule bg-paper">
+    <div class="chassis grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule">
+      <div class="p-8 lg:p-10 space-y-3" data-reveal>
+        <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">STEP 01 · SCOPE &amp; QUOTE</div>
+        <h3 class="font-serif text-3xl text-ink">Finalize your build specs</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Review floor plans, building dimensions, door layouts, and optional <a href="/concrete/" class="underline text-ink hover:text-barn">concrete slab services</a> with our Toledo estimating desk so you have a clear total project number.
+        </p>
+      </div>
+      <div class="p-8 lg:p-10 space-y-3 bg-chalk/30" data-reveal data-delay="70">
+        <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">STEP 02 · COMPARE TERMS</div>
+        <h3 class="font-serif text-3xl text-ink">Review monthly payment options</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Use the estimator above to plan your comfortable budget range, then request our current financing partner options tailored to residential pole barns, garages, material packages, or steel buildings.
+        </p>
+      </div>
+      <div class="p-8 lg:p-10 space-y-3" data-reveal data-delay="140">
+        <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">STEP 03 · SCHEDULE BUILD</div>
+        <h3 class="font-serif text-3xl text-ink">Lock in your build window</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Once your scope and financing are aligned, our project manager and build crew schedule materials and construction to keep your project on time and on budget.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <FaqLedger
+    index="02"
+    heading="Pole Barn Financing FAQ"
+    items={FAQS.financing}
+  />
+
+  <RelatedDivisions currentPath="/financing/" index="03" />
 
   <ClosingCTA />
 

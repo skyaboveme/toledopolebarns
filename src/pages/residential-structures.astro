@@ -2,8 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import ProjectGallery from '../components/ProjectGallery.astro';
+import FaqLedger from '../components/FaqLedger.astro';
+import RelatedDivisions from '../components/RelatedDivisions.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
 import { GALLERIES } from '../data/site';
+import { FAQS } from '../data/seo';
 
 const residentialUses = [
   { num: '01', name: 'Garages', note: 'Multi-bay detached vehicle & boat storage' },
@@ -16,9 +19,25 @@ const residentialUses = [
 ---
 
 <Layout
-  title="Residential Structures | Toledo Pole Barns"
-  description="Discover our portfolio of residential structures, pole barns, and garages. Learn about each type and see designs."
+  title="Residential Pole Barns, Garages & Workshops | Toledo, OH"
+  description="Custom residential pole barns, detached garages, workshops, man caves & indoor basketball courts in Greater Toledo, OH. Browse 29 completed Northwest Ohio builds."
   currentPath="/residential-structures/"
+  ogImage="/images/residential/Residental-pole-imgs.webp"
+  ogImageAlt="Custom residential pole barn and garage built by Toledo Pole Barns"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Residential Structures', path: '/residential-structures/' },
+  ]}
+  serviceSchema={{
+    name: 'Residential Pole Barn & Garage Construction',
+    serviceType: 'Residential Post-Frame Construction',
+    description:
+      'Custom residential pole barns, detached garages, hobby rooms, indoor basketball courts, man caves, stockrooms, and workshops built with deep-set pressure-treated posts or embedded concrete footings.',
+    path: '/residential-structures/',
+    image: '/images/residential/Residental-pole-imgs.webp',
+    offerings: ['Pole Barns', 'Garages', 'Hobby Rooms', 'Indoor Basketball Courts', 'Man Caves', 'Workshop Spaces'],
+  }}
+  faqs={FAQS.residential}
 >
   <PageHero
     index="01"
@@ -88,6 +107,8 @@ const residentialUses = [
             <img
               src="/images/residential/residential-pole-barn-interior.jpg"
               alt="Residential Pole Barn interior"
+              width="980"
+              height="735"
               class="w-full h-full object-cover"
               loading="lazy"
             />
@@ -118,6 +139,14 @@ const residentialUses = [
     items={GALLERIES.residential}
     initialVisible={12}
   />
+
+  <FaqLedger
+    index="03"
+    heading="Residential Pole Barn FAQ"
+    items={FAQS.residential}
+  />
+
+  <RelatedDivisions currentPath="/residential-structures/" index="04" />
 
   <ClosingCTA />
 </Layout>

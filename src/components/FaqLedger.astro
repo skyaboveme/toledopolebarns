@@ -1,0 +1,65 @@
+---
+import type { FaqItem } from '../data/seo';
+
+interface Props {
+  index?: string;
+  heading?: string;
+  intro?: string;
+  items: FaqItem[];
+}
+
+const {
+  index = 'FAQ',
+  heading = 'Common Questions & Technical Answers',
+  intro = 'Direct answers on our post-frame and steel building systems, concrete coordination, material packages, and Greater Toledo service area.',
+  items,
+} = Astro.props;
+---
+
+<section class="border-t border-rule bg-paper">
+  <div class="chassis px-6 lg:px-10 py-16 lg:py-22 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <!-- Left sticky architectural heading -->
+    <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-4" data-reveal>
+      <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+        ({index}) TECHNICAL Q&amp;A
+      </div>
+      <h2 class="font-serif text-4xl sm:text-5xl leading-[1.03] tracking-[-0.02em] text-ink">
+        {heading}
+      </h2>
+      <div class="h-px w-16 bg-rule" data-rule></div>
+      <p class="text-sm sm:text-base text-muted leading-relaxed">
+        {intro}
+      </p>
+    </div>
+
+    <!-- Right native <details> ruled ledger (100% indexable in static HTML with zero JS) -->
+    <div class="lg:col-span-8 divide-y divide-rule border-y border-rule">
+      {items.map((item, idx) => (
+        <details class="group py-6" open={idx === 0}>
+          <summary class="list-none flex items-start justify-between gap-6 cursor-pointer select-none">
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-[11px] text-barn shrink-0">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <h3 class="font-serif text-2xl sm:text-[1.75rem] leading-snug text-ink group-hover:text-barn transition-colors">
+                {item.question}
+              </h3>
+            </div>
+            <span
+              class="shrink-0 w-7 h-7 border border-rule flex items-center justify-center font-mono text-sm text-ink group-open:bg-steel group-open:text-paper group-open:border-steel transition-colors mt-0.5"
+              aria-hidden="true"
+            >
+              <span class="group-open:hidden">+</span>
+              <span class="hidden group-open:inline">−</span>
+            </span>
+          </summary>
+          <div class="pl-8 sm:pl-10 pr-4 pt-4">
+            <p class="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+              {item.answer}
+            </p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

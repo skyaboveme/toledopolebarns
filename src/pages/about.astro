@@ -1,15 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
+import RelatedDivisions from '../components/RelatedDivisions.astro';
 import TestimonialPlate from '../components/TestimonialPlate.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
 import { OWNER, TEAM, TESTIMONIALS, SITE } from '../data/site';
+import { buildTeamNodes, buildReviewNode } from '../data/seo';
 ---
 
 <Layout
-  title="About Us | Toledo Pole Barns"
-  description="Discover how Toledo Pole Barns was founded and meet our talented team, including owner Amos Schwartz and our Toledo operations crew."
+  title="About Toledo Pole Barns | Meet Amos Schwartz & Our Toledo, OH Team"
+  description="Meet owner Amos Schwartz and the Toledo Pole Barns leadership team. Built on Amish post-frame craftsmanship, transparent estimates, and BBB-accredited service across Northwest Ohio."
   currentPath="/about/"
+  ogImage={SITE.ctaTeamPhoto}
+  ogImageAlt="Toledo Pole Barns owner and operations team in Toledo, Ohio"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'About Us', path: '/about/' },
+  ]}
+  extraSchemas={[...buildTeamNodes(), buildReviewNode(TESTIMONIALS.steve)]}
 >
   <PageHero
     index="01"
@@ -62,6 +71,8 @@ import { OWNER, TEAM, TESTIMONIALS, SITE } from '../data/site';
         <img
           src={OWNER.image}
           alt="Amos Schwartz, Owner"
+          width="800"
+          height="1000"
           class="w-full h-full object-cover object-top"
         />
         <div class="absolute bottom-4 left-4 bg-steel/90 text-paper px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] border border-rule-dark">
@@ -132,7 +143,9 @@ import { OWNER, TEAM, TESTIMONIALS, SITE } from '../data/site';
             <div class="relative aspect-[4/5] overflow-hidden bg-steel border-b border-rule">
               <img
                 src={member.image}
-                alt={member.name}
+                alt={`${member.name}, ${member.role} at Toledo Pole Barns`}
+                width="640"
+                height="800"
                 loading="lazy"
                 class="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
               />
@@ -169,6 +182,8 @@ import { OWNER, TEAM, TESTIMONIALS, SITE } from '../data/site';
     tag={TESTIMONIALS.steve.tag}
     dark={true}
   />
+
+  <RelatedDivisions currentPath="/about/" index="04" />
 
   <ClosingCTA />
 </Layout>

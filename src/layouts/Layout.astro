@@ -3,36 +3,87 @@ import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../data/site';
+import {
+  CANONICAL_ORIGIN,
+  absoluteUrl,
+  normalizeCanonical,
+  buildOrganizationNode,
+  buildWebsiteNode,
+  buildBreadcrumbNode,
+  buildServiceNode,
+  buildFaqNode,
+  type BreadcrumbItem,
+  type FaqItem,
+  type ServiceSchemaSpec,
+} from '../data/seo';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description?: string;
   currentPath?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  breadcrumbs?: BreadcrumbItem[];
+  serviceSchema?: ServiceSchemaSpec;
+  faqs?: FaqItem[];
+  extraSchemas?: Record<string, unknown>[];
+  noindex?: boolean;
 }
 
 const {
   title,
-  description = 'We specialize in residential and commercial pole barn structures. View our past designs and learn more about our materials packages.',
+  description = 'Toledo Pole Barns builds affordable, durable residential, commercial, agricultural, and equestrian pole barns, steel buildings, material packages, and concrete slabs in Greater Toledo, OH.',
   currentPath = Astro.url.pathname,
+  ogImage = '/images/home/home-hero2-1.jpg',
+  ogImageAlt = 'Toledo Pole Barns custom post-frame and steel building in Greater Toledo, Ohio',
+  ogType = 'website',
+  breadcrumbs,
+  serviceSchema,
+  faqs,
+  extraSchemas = [],
+  noindex = false,
 } = Astro.props;
+
+const canonicalUrl = normalizeCanonical(currentPath);
+const ogImageAbs = absoluteUrl(ogImage);
+
+const graph: Record<string, unknown>[] = [
+  buildOrganizationNode(),
+  buildWebsiteNode(),
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    isPartOf: { '@id': `${CANONICAL_ORIGIN}/#website` },
+    about: { '@id': `${CANONICAL_ORIGIN}/#organization` },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: ogImageAbs,
+    },
+    inLanguage: 'en-US',
+  },
+];
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  graph.push(buildBreadcrumbNode(breadcrumbs));
+}
+if (serviceSchema) {
+  graph.push(buildServiceNode(serviceSchema));
+}
+if (faqs && faqs.length > 0) {
+  graph.push(buildFaqNode(faqs));
+}
+if (extraSchemas.length > 0) {
+  graph.push(...extraSchemas);
+}
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'HomeAndConstructionBusiness',
-  name: SITE.name,
-  url: 'https://toledopolebarns.com',
-  telephone: '+1-567-220-4408',
-  email: SITE.email,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '6545 Central Ave., Suite 107',
-    addressLocality: 'Toledo',
-    addressRegion: 'OH',
-    postalCode: '43617',
-    addressCountry: 'US',
-  },
-  sameAs: [SITE.facebookUrl],
+  '@graph': graph,
 };
 ---
 
@@ -43,6 +94,25 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageAbs} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageAbs} />
+
     <link rel="icon" type="image/svg+xml" href={SITE.logoMark} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

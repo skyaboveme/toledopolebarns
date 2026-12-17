@@ -1,0 +1,105 @@
+---
+interface RelatedLink {
+  code: string;
+  title: string;
+  description: string;
+  href: string;
+  cta: string;
+}
+
+interface Props {
+  currentPath: string;
+  index?: string;
+}
+
+const { currentPath, index = 'EXPLORE MORE' } = Astro.props;
+
+const ALL_LINKS: RelatedLink[] = [
+  {
+    code: 'RES-01',
+    title: 'Residential Pole Barns & Garages',
+    description: 'Post-frame garages, workshops, man caves, and indoor basketball courts engineered for wind resistance.',
+    href: '/residential-structures/',
+    cta: 'Explore Residential Pole Barns',
+  },
+  {
+    code: 'COM-02',
+    title: 'Commercial & Industrial Steel Buildings',
+    description: 'Warehouses, offices, retail metal buildings, C-channel steel, and cold-formed steel frame structures.',
+    href: '/commercial-structures/',
+    cta: 'Explore Commercial Structures',
+  },
+  {
+    code: 'AGR-03',
+    title: 'Agricultural & Equestrian Structures',
+    description: 'Clear-span horse stables, indoor riding arenas, livestock shelters, and farm equipment storage.',
+    href: '/agricultural-and-equestrian-structures/',
+    cta: 'Explore Ag & Equestrian Barns',
+  },
+  {
+    code: 'MAT-04',
+    title: 'DIY Pole Barn Material Packages',
+    description: 'Adaptable building prints, lumber, steel trusses, siding, color design help, and mid-project site visit.',
+    href: '/material-packages/',
+    cta: 'Explore Material Packages',
+  },
+  {
+    code: 'CON-05',
+    title: 'Greater Toledo Concrete Services',
+    description: 'Heavy-load pole barn slabs, residential driveways, stamped patios, sidewalks, and commercial flatwork.',
+    href: '/concrete/',
+    cta: 'Explore Concrete Services',
+  },
+  {
+    code: 'PRO-06',
+    title: 'Our Design-to-Build Process',
+    description: 'See how our Toledo estimating and field crew guide your build from Envision It. to Build It.',
+    href: '/services/',
+    cta: 'View Services & Process',
+  },
+  {
+    code: 'FIN-07',
+    title: 'Pole Barn Project Financing',
+    description: 'Estimate monthly payments and review flexible project financing options with our Toledo office.',
+    href: '/financing/',
+    cta: 'Explore Financing Options',
+  },
+];
+
+const normalized = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
+const items = ALL_LINKS.filter((l) => l.href !== normalized).slice(0, 3);
+---
+
+<section class="border-t border-rule bg-chalk/45">
+  <div class="chassis px-6 lg:px-10 py-14 lg:py-18">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-rule">
+      <div>
+        <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">({index}) RELATED CAPABILITIES</div>
+        <h2 class="font-serif text-3xl sm:text-4xl leading-tight text-ink mt-1.5">
+          Coordinate your complete Toledo build under one roof.
+        </h2>
+      </div>
+      <a href="/services/" class="font-mono text-[11px] uppercase tracking-[0.09em] text-muted hover:text-barn transition-colors">
+        View Full Process →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule border-x border-b border-rule bg-paper">
+      {items.map((item) => (
+        <a href={item.href} class="group p-7 flex flex-col justify-between gap-5 hover:bg-chalk/55 transition-colors">
+          <div class="space-y-2.5">
+            <div class="font-mono text-[10px] uppercase tracking-[0.1em] text-barn">{item.code}</div>
+            <h3 class="font-serif text-2xl leading-snug text-ink group-hover:text-barn transition-colors">
+              {item.title}
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">{item.description}</p>
+          </div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink group-hover:text-barn inline-flex items-center gap-2">
+            <span>{item.cta}</span>
+            <span class="transition-transform group-hover:translate-x-1">→</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

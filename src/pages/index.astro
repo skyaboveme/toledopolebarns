@@ -1,9 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import FootprintVisualizer from '../components/FootprintVisualizer.astro';
+import FaqLedger from '../components/FaqLedger.astro';
 import TestimonialPlate from '../components/TestimonialPlate.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
 import { SITE, HOME_DIVISIONS, TESTIMONIALS } from '../data/site';
+import { FAQS, buildReviewNode } from '../data/seo';
 
 const tickerItems = [
   'RESIDENTIAL POLE BARNS',
@@ -17,9 +19,13 @@ const tickerItems = [
 ---
 
 <Layout
-  title="Toledo Pole Barns"
-  description="We specialize in residential and commercial pole barn structures. View our past designs and learn more about our materials packages."
+  title="Toledo Pole Barns | Custom Pole Barn & Steel Builders in Toledo, OH"
+  description="Affordable, durable residential, commercial, agricultural & equestrian pole barns, steel frame structures, DIY material packages, and concrete services in Greater Toledo, OH."
   currentPath="/"
+  ogImage="/images/home/home-hero2-1.jpg"
+  ogImageAlt="Custom residential and commercial pole barn built by Toledo Pole Barns in Northwest Ohio"
+  faqs={FAQS.home}
+  extraSchemas={[buildReviewNode(TESTIMONIALS.ed)]}
 >
   <!-- HERO: Andercore + Aker Full-Bleed Architectural Composition -->
   <section class="relative bg-steel text-paper border-b border-rule-dark overflow-hidden">
@@ -30,6 +36,10 @@ const tickerItems = [
         <img
           src="/images/home/home-hero2-1.jpg"
           alt="Toledo Pole Barns custom post-frame structure"
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+          decoding="async"
           data-parallax="0.14"
           class="w-full h-full object-cover object-center scale-105 opacity-78"
         />
@@ -359,6 +369,14 @@ const tickerItems = [
 
   <!-- INTERACTIVE ARCHITECTURAL FOOTPRINT PLANNER -->
   <FootprintVisualizer index="06" />
+
+  <!-- AEO DIRECT-ANSWER FAQ LEDGER -->
+  <FaqLedger
+    index="07"
+    heading="Pole Barn & Steel Building FAQ"
+    intro="Straight answers on our framing methods, Greater Toledo service area, DIY material packages, and concrete slab coordination."
+    items={FAQS.home}
+  />
 
   <!-- VERBATIM HOMEPAGE TESTIMONIAL (Ed from Swanton, Ohio) -->
   <TestimonialPlate

@@ -2,8 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import ProjectGallery from '../components/ProjectGallery.astro';
+import FaqLedger from '../components/FaqLedger.astro';
+import RelatedDivisions from '../components/RelatedDivisions.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
 import { GALLERIES } from '../data/site';
+import { FAQS } from '../data/seo';
 
 const concreteServices = [
   {
@@ -40,9 +43,25 @@ const concreteServices = [
 ---
 
 <Layout
-  title="Concrete - Toledo Pole Barns"
-  description="Residential and Commercial Concrete Contractors providing quality decorative concrete, driveways, patios, sidewalks, walkways, and slabs in the Greater Toledo Area."
+  title="Concrete Contractors in Toledo, OH | Slabs, Driveways & Patios"
+  description="Residential and commercial concrete contractors in Greater Toledo, OH. Heavy-load pole barn slabs, concrete driveways, patios, sidewalks, and stamped decorative concrete."
   currentPath="/concrete/"
+  ogImage="/images/concrete/Concrete-Driveway-2-rotated.jpg"
+  ogImageAlt="Concrete driveway and slab poured by Toledo Pole Barns in Greater Toledo, Ohio"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Concrete Services', path: '/concrete/' },
+  ]}
+  serviceSchema={{
+    name: 'Residential & Commercial Concrete Services',
+    serviceType: 'Concrete Contracting',
+    description:
+      'Quality concrete services in the Greater Toledo Area including decorative concrete, stamped concrete, driveways, patios, sidewalks and walkways, and heavy-load pole barn and garage slabs.',
+    path: '/concrete/',
+    image: '/images/concrete/Concrete-Driveway-2-rotated.jpg',
+    offerings: ['Decorative Concrete', 'Driveways', 'Patios', 'Sidewalks & Walkways', 'Heavy-Load Pole Barn Slabs'],
+  }}
+  faqs={FAQS.concrete}
 >
   <PageHero
     index="05"
@@ -111,6 +130,14 @@ const concreteServices = [
     items={GALLERIES.concrete}
     initialVisible={12}
   />
+
+  <FaqLedger
+    index="03"
+    heading="Greater Toledo Concrete Services FAQ"
+    items={FAQS.concrete}
+  />
+
+  <RelatedDivisions currentPath="/concrete/" index="04" />
 
   <ClosingCTA />
 </Layout>

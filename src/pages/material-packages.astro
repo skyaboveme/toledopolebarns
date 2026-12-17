@@ -2,8 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import ProjectGallery from '../components/ProjectGallery.astro';
+import FaqLedger from '../components/FaqLedger.astro';
+import RelatedDivisions from '../components/RelatedDivisions.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
 import { GALLERIES, SITE } from '../data/site';
+import { FAQS } from '../data/seo';
 
 const packageIncludes = [
   { code: '01', item: 'Detailed Building Prints', desc: 'Adaptable plans tailored to your dimensions & site' },
@@ -16,9 +19,25 @@ const packageIncludes = [
 ---
 
 <Layout
-  title="Material Packages | Toledo Pole Barns"
-  description="Our team provides adaptable plans and exterior appearances to customize your pole barn. Discover our material packages and complimentary consultation services."
+  title="Pole Barn Material Packages & DIY Kits | Toledo Pole Barns"
+  description="Complete pole barn material packages with detailed blueprints, lumber, steel trusses, siding, personalized design consultation, and mid-project site visit in Toledo, OH."
   currentPath="/material-packages/"
+  ogImage="/images/materials/material-packaging-hero.jpg"
+  ogImageAlt="Complete pole barn material package with blueprints and steel trusses"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Material Packages', path: '/material-packages/' },
+  ]}
+  serviceSchema={{
+    name: 'Pole Barn Material Packages & DIY Kits',
+    serviceType: 'Building Material Packages & Plans',
+    description:
+      'Adaptable pole barn material packages including detailed building prints, high-quality lumber, steel trusses, durable roofing and siding, personalized color consultation, and mid-project on-site DIY consultation.',
+    path: '/material-packages/',
+    image: '/images/materials/material-packaging-hero.jpg',
+    offerings: ['Detailed Building Prints', 'Lumber & Steel Trusses', 'Roofing & Siding', 'Personalized Color Consultation', 'DIY Mid-Project On-Site Consultation'],
+  }}
+  faqs={FAQS.materials}
 >
   <PageHero
     index="04"
@@ -108,6 +127,14 @@ const packageIncludes = [
     items={GALLERIES.materials}
     initialVisible={12}
   />
+
+  <FaqLedger
+    index="04"
+    heading="Material Packages & DIY Kit FAQ"
+    items={FAQS.materials}
+  />
+
+  <RelatedDivisions currentPath="/material-packages/" index="05" />
 
   <ClosingCTA
     index="SCHEDULE CONSULTATION"

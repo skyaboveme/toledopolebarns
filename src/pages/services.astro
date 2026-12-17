@@ -2,8 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import FootprintVisualizer from '../components/FootprintVisualizer.astro';
+import FaqLedger from '../components/FaqLedger.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
 import { PROJECT_LINKS } from '../data/site';
+import { FAQS } from '../data/seo';
 
 const envisionList = ['Man caves', 'Indoor basketball courts', 'Horse stables', 'Garages'];
 const buildQualities = [
@@ -15,9 +17,16 @@ const buildQualities = [
 ---
 
 <Layout
-  title="Our Services & Process | Toledo Pole Barns"
-  description="We help each customer design their own residential or commercial pole barn structure. Discover how our team will guide you through the entire building process."
+  title="Pole Barn Services & Building Process | Toledo Pole Barns"
+  description="Transparent design-to-build pole barn process in Greater Toledo, OH. Choose custom floor plans, review material packages, and build on time and on budget."
   currentPath="/services/"
+  ogImage="/images/services/services-hero.jpg"
+  ogImageAlt="Interior post-frame structure built by Toledo Pole Barns"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Our Services & Process', path: '/services/' },
+  ]}
+  faqs={FAQS.home}
 >
   <PageHero
     index="02"
@@ -140,7 +149,9 @@ const buildQualities = [
         <div class="flex-1 border border-rule bg-white overflow-hidden flex items-center justify-center">
           <img
             src="/images/services/Bakery-A200.jpg"
-            alt="Pole Barn Design"
+            alt="Custom Pole Barn Architectural Elevation Drawing"
+            width="1200"
+            height="900"
             class="w-full h-full object-contain"
             loading="lazy"
           />
@@ -155,7 +166,9 @@ const buildQualities = [
       <div class="lg:col-span-6 lg:order-1 relative overflow-hidden min-h-[340px] sm:min-h-[460px] bg-steel border-b lg:border-b-0 lg:border-r border-rule" data-reveal-img>
         <img
           src="/images/services/services-build-it-imgs.webp"
-          alt="Build a pole barn"
+          alt="Toledo Pole Barns crew building a post-frame structure"
+          width="1200"
+          height="900"
           class="w-full h-full object-cover object-center"
           loading="lazy"
         />
@@ -210,6 +223,12 @@ const buildQualities = [
 
   <!-- Interactive Footprint Planner -->
   <FootprintVisualizer index="04" />
+
+  <FaqLedger
+    index="05"
+    heading="Building Process & Capabilities FAQ"
+    items={FAQS.home}
+  />
 
   <ClosingCTA />
 </Layout>

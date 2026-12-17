@@ -2,8 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import ProjectGallery from '../components/ProjectGallery.astro';
+import FaqLedger from '../components/FaqLedger.astro';
+import RelatedDivisions from '../components/RelatedDivisions.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
 import { GALLERIES } from '../data/site';
+import { FAQS } from '../data/seo';
 
 const commercialDisciplines = [
   {
@@ -51,9 +54,25 @@ const commercialDisciplines = [
 ---
 
 <Layout
-  title="Commercial Structures | Toledo Pole Barns"
-  description="Discover our portfolio of commercial structures, including agricultural, industrial, storage, and steel frame buildings. Learn about each type and see designs."
+  title="Commercial & Industrial Steel Buildings | Toledo Pole Barns"
+  description="Cost-effective commercial pole barns, industrial warehouses, retail metal buildings, C-channel & cold-formed steel structures in Toledo, OH. View 36 commercial projects."
   currentPath="/commercial-structures/"
+  ogImage="/images/commercial/commercial-structures-hero2.jpg"
+  ogImageAlt="Commercial pole barn and steel warehouse built by Toledo Pole Barns"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Commercial Structures', path: '/commercial-structures/' },
+  ]}
+  serviceSchema={{
+    name: 'Commercial & Industrial Steel Building Construction',
+    serviceType: 'Commercial Steel & Post-Frame Construction',
+    description:
+      'Industrial buildings, warehouses, metal storage buildings, retail metal buildings, offices, C-channel steel buildings, and cold-formed steel frame structures available turn-key or as DIY kits.',
+    path: '/commercial-structures/',
+    image: '/images/commercial/commercial-structures-hero2.jpg',
+    offerings: ['Industrial Buildings', 'Warehouses', 'Storage Buildings', 'C-Channel Steel', 'Cold-Formed Steel Frame Buildings'],
+  }}
+  faqs={FAQS.commercial}
 >
   <PageHero
     index="02"
@@ -131,6 +150,8 @@ const commercialDisciplines = [
         <img
           src="/images/commercial/Bakery-A201.jpg"
           alt="Commercial Pole Barn Design"
+          width="1200"
+          height="800"
           class="w-full h-auto object-contain"
           loading="lazy"
         />
@@ -147,6 +168,14 @@ const commercialDisciplines = [
     items={GALLERIES.commercial}
     initialVisible={12}
   />
+
+  <FaqLedger
+    index="04"
+    heading="Commercial & Steel Building FAQ"
+    items={FAQS.commercial}
+  />
+
+  <RelatedDivisions currentPath="/commercial-structures/" index="05" />
 
   <ClosingCTA />
 </Layout>

@@ -2,14 +2,33 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import ProjectGallery from '../components/ProjectGallery.astro';
+import FaqLedger from '../components/FaqLedger.astro';
+import RelatedDivisions from '../components/RelatedDivisions.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
 import { GALLERIES } from '../data/site';
+import { FAQS } from '../data/seo';
 ---
 
 <Layout
-  title="Agricultural and Equestrian Structures - Toledo Pole Barns"
-  description="Quality Custom Buildings for your Farming and Equestrian needs"
+  title="Agricultural & Equestrian Pole Barns | Stables & Arenas, Toledo OH"
+  description="Custom clear-span agricultural buildings, horse stables, indoor riding arenas, livestock & hay storage, and C-channel steel barns across Greater Toledo and Northwest Ohio."
   currentPath="/agricultural-and-equestrian-structures/"
+  ogImage="/images/agricultural/Toledo-Pole-Barns-Bearss-Front.jpg"
+  ogImageAlt="Custom equestrian pole barn and riding arena built by Toledo Pole Barns"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Agricultural & Equestrian Structures', path: '/agricultural-and-equestrian-structures/' },
+  ]}
+  serviceSchema={{
+    name: 'Agricultural & Equestrian Pole Barn Construction',
+    serviceType: 'Agricultural & Equine Facility Construction',
+    description:
+      'Clear-span wood post-frame and C-channel steel structures for horse stables, indoor riding arenas, livestock housing, hay storage, and farm equipment storage.',
+    path: '/agricultural-and-equestrian-structures/',
+    image: '/images/agricultural/Toledo-Pole-Barns-Bearss-Front.jpg',
+    offerings: ['Horse Stables', 'Indoor Riding Arenas', 'Equipment Storage', 'Livestock Buildings', 'Hay Storage', 'C-Channel Steel Barns'],
+  }}
+  faqs={FAQS.agricultural}
 >
   <PageHero
     index="03"
@@ -76,7 +95,9 @@ import { GALLERIES } from '../data/site';
       <div class="lg:col-span-6 relative overflow-hidden min-h-[340px] border-b lg:border-b-0 lg:border-r border-rule-dark" data-reveal-img>
         <img
           src="/images/agricultural/commercial-c-channel-steel2-1.jpg"
-          alt="commercial c-channel steel"
+          alt="Commercial C-channel steel structural framing"
+          width="1000"
+          height="750"
           class="w-full h-full object-cover"
           loading="lazy"
         />
@@ -114,6 +135,14 @@ import { GALLERIES } from '../data/site';
     items={GALLERIES.agricultural}
     initialVisible={12}
   />
+
+  <FaqLedger
+    index="04"
+    heading="Agricultural & Equestrian Building FAQ"
+    items={FAQS.agricultural}
+  />
+
+  <RelatedDivisions currentPath="/agricultural-and-equestrian-structures/" index="05" />
 
   <ClosingCTA />
 </Layout>
