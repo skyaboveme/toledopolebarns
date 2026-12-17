@@ -1,0 +1,152 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import ProjectGallery from '../components/ProjectGallery.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { GALLERIES } from '../data/site';
+
+const commercialDisciplines = [
+  {
+    index: '01',
+    code: 'IND-01',
+    title: 'Industrial Buildings',
+    paragraphs: [
+      'Toledo Pole Barns builds steel structures for businesses of any size. We specialize in providing building warehouses, office buildings, and retail metal buildings with top-quality steel for both commercial and industrial use.',
+      'Regardless of size or specifications, Toledo Pole Barns can design and construct a commercial steel building to fit your needs.',
+    ],
+    tags: ['Warehouses', 'Office Buildings', 'Retail Metal Buildings'],
+  },
+  {
+    index: '02',
+    code: 'STR-02',
+    title: 'Storage Buildings',
+    paragraphs: [
+      'Metal storage buildings are built out of top-of-the-line steel, just like all of our buildings. We build metal storage buildings up to commercial size structures, in case you need to store large amounts of product, whatever they may be. We can install numerous, different-sized doors onto your metal storage buildings in order to give you easy access to all of your storage.',
+      'Our commercial framing is the best in the business as well, for both companies and residential use. Browse our pre-designed metal storage buildings or customize one that’s perfectly suited to your needs.',
+    ],
+    tags: ['Commercial Capacity', 'Multi-Door Access', 'Pre-Designed or Custom'],
+  },
+  {
+    index: '03',
+    code: 'CCH-03',
+    title: 'C-channel Steel',
+    paragraphs: [
+      'Consider the robust and cost-effective option of C-channel steel buildings for your construction needs. C-channel steel, known for its strength and versatility, is an excellent choice for durable and long-lasting structures.',
+      'At Toledo Pole Barns, we leverage the benefits of C-channel steel to create buildings that can withstand the test of time while providing a cost-efficient solution. These steel structures offer exceptional durability, making them ideal for agricultural and equestrian applications. With the ability to resist harsh weather conditions and provide ample support for various configurations, C-channel steel buildings from Toledo Pole Barns ensure a solid foundation for your agricultural and equestrian endeavors.',
+      'Choose the reliability of C-channel steel for structures that marry strength and affordability, backed by our commitment to quality craftsmanship.',
+    ],
+    tags: ['Structural Rigidity', 'Weather Resistant', 'Cost-Efficient Span'],
+  },
+  {
+    index: '04',
+    code: 'CFS-04',
+    title: 'Steel Frame Buildings',
+    paragraphs: [
+      'Cold-formed steel is a relatively lightweight material known for its strength, durability, and versatility. It can be used for any residential, commercial, industrial, and institutional building. These steel buildings are essential for storing farm equipment or small machinery. They’re resistant to termites, mold, rot, and fire. Due to the efficient use of material and minimal maintenance requirements, these sustainable buildings are cost-effective and easy to construct.',
+      'Our team designs and builds cold-formed steel buildings for a variety of clients. Not only do we offer a turn-key solution, but this project can also be turned into a DIY installation. Our building kit is equipped with all the materials, building plans, and tutorials you will need to construct your own steel building.',
+    ],
+    tags: ['Cold-Formed Steel', 'Fire & Rot Resistant', 'Turn-Key or DIY Kit'],
+  },
+];
+---
+
+<Layout
+  title="Commercial Structures | Toledo Pole Barns"
+  description="Discover our portfolio of commercial structures, including agricultural, industrial, storage, and steel frame buildings. Learn about each type and see designs."
+  currentPath="/commercial-structures/"
+>
+  <PageHero
+    index="02"
+    eyebrow="COMMERCIAL & INDUSTRIAL"
+    title="Commercial Structures"
+    subtitle="Do you need more storage for your growing business? Pole barn steel structures are a cost-effective solution to protect your inventory, including hay and livestock to equipment and vehicles."
+    image="/images/commercial/commercial-structures-hero2.jpg"
+    imageAlt="Commercial Pole Barns Structures"
+    ctaLabel="Request A Quote"
+    ctaHref="/contact/?type=Commercial"
+    specLines={[
+      { label: 'SYSTEMS', value: 'Post-Frame & Cold-Formed Steel' },
+      { label: 'DELIVERY', value: 'Turn-Key or DIY Building Kit' },
+      { label: 'RESISTANCE', value: 'Fire, Mold, Rot & Termite' },
+      { label: 'ARCHIVE', value: `${GALLERIES.commercial.length} Commercial Plates` },
+    ]}
+  />
+
+  <!-- Four Commercial Structural Systems Ledger -->
+  <section class="border-b border-rule bg-paper">
+    <div class="chassis divide-y divide-rule">
+      {commercialDisciplines.map((item, idx) => (
+        <article class="grid grid-cols-1 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-4 p-8 lg:p-12 lg:sticky lg:top-28 space-y-4">
+            <div class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+              <span>({item.index})</span>
+              <span class="text-rule">/</span>
+              <span class="text-muted">{item.code}</span>
+            </div>
+            <h2 class="font-serif text-4xl sm:text-5xl leading-[1.02] tracking-[-0.02em] text-ink">
+              {item.title}
+            </h2>
+            <div class="flex flex-wrap gap-2 pt-2">
+              {item.tags.map((tag) => (
+                <span class="px-2.5 py-1 border border-rule bg-chalk/70 font-mono text-[10px] uppercase tracking-[0.07em] text-ink">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div
+            class:list={[
+              'lg:col-span-8 p-8 lg:p-12 lg:border-l border-rule space-y-5',
+              idx % 2 === 1 ? 'bg-chalk/35' : 'bg-paper',
+            ]}
+            data-reveal
+          >
+            {item.paragraphs.map((p) => (
+              <p class="text-base sm:text-lg text-muted leading-relaxed">{p}</p>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Featured Commercial Elevation Banner (Bakery-A201.jpg) -->
+  <section class="border-b border-rule bg-chalk/60">
+    <div class="chassis px-6 lg:px-10 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5 space-y-4" data-reveal>
+        <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">SHEET A-201 · COMMERCIAL DESIGN</div>
+        <h3 class="font-serif text-3xl sm:text-4xl leading-tight text-ink">
+          Engineered drawings built around your operational workflow.
+        </h3>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          From multi-bay loading doors and office storefronts to wide clear-span manufacturing bays, every commercial project starts with precise elevations and transparent pricing.
+        </p>
+        <a href="/contact/?type=Commercial" class="btn-architect btn-dark">
+          <span>Discuss Commercial Specs</span>
+          <span class="btn-arrow">→</span>
+        </a>
+      </div>
+      <div class="lg:col-span-7 border border-rule bg-white p-3" data-reveal-img>
+        <img
+          src="/images/commercial/Bakery-A201.jpg"
+          alt="Commercial Pole Barn Design"
+          class="w-full h-auto object-contain"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Full 36-Photo Commercial Project Gallery -->
+  <ProjectGallery
+    id="commercial-gallery"
+    index="03"
+    heading="Toledo Pole Barn Commercial Projects"
+    intro="Warehouses, manufacturing facilities, offices, retail metal buildings, and commercial storage structures."
+    items={GALLERIES.commercial}
+    initialVisible={12}
+  />
+
+  <ClosingCTA />
+</Layout>

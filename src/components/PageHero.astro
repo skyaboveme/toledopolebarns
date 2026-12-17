@@ -1,0 +1,92 @@
+---
+interface Props {
+  index: string;
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  image: string;
+  imageAlt?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  specLines?: { label: string; value: string }[];
+}
+
+const {
+  index,
+  eyebrow,
+  title,
+  subtitle,
+  image,
+  imageAlt = title,
+  ctaLabel = 'Request A Quote',
+  ctaHref = '/contact/',
+  specLines = [],
+} = Astro.props;
+---
+
+<section class="relative bg-steel text-paper border-b border-rule-dark overflow-hidden">
+  <!-- Full-bleed documentary photography with subtle GPU parallax -->
+  <div class="absolute inset-0 overflow-hidden">
+    <img
+      src={image}
+      alt={imageAlt}
+      data-parallax="0.12"
+      class="w-full h-full object-cover object-center scale-105 opacity-70"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-steel via-steel/65 to-steel/35"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-steel/80 via-steel/30 to-transparent"
+      aria-hidden="true"
+    ></div>
+  </div>
+
+  <!-- Framed architectural grid content -->
+  <div class="relative z-10 chassis-dark px-6 lg:px-10 pt-20 pb-14 lg:pt-28 lg:pb-18 min-h-[54vh] flex flex-col justify-end">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+      <!-- Bottom-left anchored editorial identity -->
+      <div class="lg:col-span-8 space-y-5">
+        <div class="hero-enter hero-delay-1 inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-paper/80">
+          <span class="px-2 py-0.5 border border-barn bg-barn/20 text-paper">({index})</span>
+          <span>{eyebrow}</span>
+        </div>
+
+        <h1 class="hero-enter hero-delay-2 font-serif text-[clamp(2.7rem,5.8vw,5.25rem)] leading-[0.96] tracking-[-0.025em] text-paper max-w-4xl">
+          {title}
+        </h1>
+
+        {subtitle && (
+          <p class="hero-enter hero-delay-3 text-base sm:text-lg lg:text-xl text-paper/80 max-w-2xl leading-relaxed font-normal">
+            {subtitle}
+          </p>
+        )}
+
+        <div class="hero-enter hero-delay-4 pt-2 flex flex-wrap items-center gap-4">
+          <a href={ctaHref} class="btn-architect btn-primary">
+            <span>{ctaLabel}</span>
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href="tel:+15672204408" class="btn-architect btn-outline-light">
+            <span>(567) 220-4408</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom-right technical specification card (Aker / Arrakis inspired) -->
+      {specLines.length > 0 && (
+        <div class="lg:col-span-4 hero-enter hero-delay-4">
+          <div class="reticle-frame bg-steel/85 backdrop-blur-sm border border-rule-dark p-5 sm:p-6 divide-y divide-rule-dark">
+            {specLines.map((spec) => (
+              <div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-4 font-mono text-[11px]">
+                <span class="uppercase tracking-[0.08em] text-paper/50">{spec.label}</span>
+                <span class="text-paper text-right">{spec.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

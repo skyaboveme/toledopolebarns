@@ -1,0 +1,404 @@
+---
+interface Props {
+  index?: string;
+}
+
+const { index = '04' } = Astro.props;
+---
+
+<section class="border-t border-rule bg-drafting-grid" data-footprint-planner>
+  <div class="chassis">
+    <!-- Header Band -->
+    <div class="px-6 lg:px-10 pt-16 lg:pt-24 pb-10 border-b border-rule grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-7 space-y-3" data-reveal>
+        <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+          ({index}) INTERACTIVE FOOTPRINT PLANNER
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.02] tracking-[-0.02em] text-ink">
+          Draft your span before we step on site.
+        </h2>
+      </div>
+      <div class="lg:col-span-5" data-reveal data-delay="90">
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          Dial in your approximate width, length, and eave height to visualize truss bay spacing, clear-span footprint, and concrete slab area—then carry your specs directly to our estimating desk.
+        </p>
+      </div>
+    </div>
+
+    <!-- Main Interactive Drafting Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12">
+      <!-- Left: Live Architectural Blueprint Canvas -->
+      <div class="lg:col-span-7 bg-blueprint-dark text-paper p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-rule-dark flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.09em] text-paper/60 pb-5 border-b border-rule-dark">
+          <span class="inline-flex items-center gap-2 text-paper">
+            <span class="w-1.5 h-1.5 bg-barn"></span>
+            SHEET A-101 · STRUCTURAL SCHEMATIC
+          </span>
+          <span data-fp-spec-line>40' W × 60' L × 14' EAVE</span>
+        </div>
+
+        <!-- Live Redrawing SVG Elevation + Plan -->
+        <div class="my-6 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+          <!-- Side / Plan Grid View -->
+          <div class="sm:col-span-7">
+            <div class="font-mono text-[10px] uppercase tracking-[0.1em] text-paper/45 mb-2">
+              PLAN VIEW · 8' POST BAY GRID
+            </div>
+            <svg
+              viewBox="0 0 360 220"
+              class="w-full h-auto border border-rule-dark bg-steel-elevated/60 p-3"
+              aria-label="Dynamic pole barn plan view schematic"
+            >
+              <g data-svg-plan></g>
+            </svg>
+          </div>
+
+          <!-- Front Gable Elevation -->
+          <div class="sm:col-span-5">
+            <div class="font-mono text-[10px] uppercase tracking-[0.1em] text-paper/45 mb-2">
+              GABLE ELEVATION · 4:12 PITCH
+            </div>
+            <svg
+              viewBox="0 0 240 220"
+              class="w-full h-auto border border-rule-dark bg-steel-elevated/60 p-3"
+              aria-label="Dynamic pole barn gable elevation schematic"
+            >
+              <g data-svg-elev></g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Live Engineering Readout Strip -->
+        <div class="pt-5 border-t border-rule-dark grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono">
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.09em] text-paper/45">Clear Span</div>
+            <div class="text-base text-paper mt-0.5" data-fp-span>40 FT</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.09em] text-paper/45">Structural Bays</div>
+            <div class="text-base text-paper mt-0.5" data-fp-bays>7 BAYS</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.09em] text-paper/45">Peak Height</div>
+            <div class="text-base text-paper mt-0.5" data-fp-peak>20.7 FT</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.09em] text-paper/45">Concrete Slab</div>
+            <div class="text-base text-paper mt-0.5" data-fp-slab>~30 YD³</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Tactile Controls -->
+      <div class="lg:col-span-5 p-6 sm:p-10 bg-paper/90 space-y-7">
+        <!-- Structure Use Selector -->
+        <div>
+          <label class="block font-mono text-[11px] uppercase tracking-[0.09em] text-muted mb-3">
+            01 · Primary Building Use
+          </label>
+          <div class="grid grid-cols-2 gap-2" data-fp-types>
+            {['Residential', 'Commercial', 'Ag & Equestrian', 'Material Package'].map((type, idx) => (
+              <button
+                type="button"
+                data-fp-type={type}
+                class:list={[
+                  'px-3 py-2.5 text-xs font-mono uppercase tracking-[0.06em] border text-left transition-colors cursor-pointer',
+                  idx === 0
+                    ? 'bg-steel text-paper border-steel'
+                    : 'bg-paper text-ink border-rule hover:border-ink',
+                ]}
+              >
+                {type}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Width Slider -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <label for="fp-width" class="uppercase tracking-[0.08em] text-muted">02 · Width (Span)</label>
+            <span class="text-ink font-medium" data-fp-width-val>40 ft</span>
+          </div>
+          <input id="fp-width" data-fp-width type="range" min="24" max="80" step="4" value="40" class="arch-range" />
+          <div class="flex justify-between font-mono text-[10px] text-muted">
+            <span>24'</span>
+            <span>40'</span>
+            <span>60'</span>
+            <span>80'</span>
+          </div>
+        </div>
+
+        <!-- Length Slider -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <label for="fp-length" class="uppercase tracking-[0.08em] text-muted">03 · Length</label>
+            <span class="text-ink font-medium" data-fp-length-val>60 ft</span>
+          </div>
+          <input id="fp-length" data-fp-length type="range" min="24" max="120" step="4" value="60" class="arch-range" />
+          <div class="flex justify-between font-mono text-[10px] text-muted">
+            <span>24'</span>
+            <span>56'</span>
+            <span>88'</span>
+            <span>120'</span>
+          </div>
+        </div>
+
+        <!-- Eave Height Slider -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <label for="fp-height" class="uppercase tracking-[0.08em] text-muted">04 · Eave Height</label>
+            <span class="text-ink font-medium" data-fp-height-val>14 ft</span>
+          </div>
+          <input id="fp-height" data-fp-height type="range" min="10" max="20" step="2" value="14" class="arch-range" />
+          <div class="flex justify-between font-mono text-[10px] text-muted">
+            <span>10'</span>
+            <span>14'</span>
+            <span>16'</span>
+            <span>20'</span>
+          </div>
+        </div>
+
+        <!-- Concrete Slab Toggle -->
+        <div class="pt-2 border-t border-rule flex items-center justify-between gap-4">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink">
+              Include Concrete Slab Service
+            </div>
+            <p class="text-xs text-muted mt-0.5">Heavy-load 4"–6" poured slab by our Toledo concrete crew</p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked="true"
+            data-fp-concrete
+            class="w-12 h-6 bg-barn relative transition-colors cursor-pointer shrink-0 rounded-[2px]"
+          >
+            <span class="absolute top-1 left-7 w-4 h-4 bg-paper transition-all duration-200" data-fp-knob></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Silo-Inspired Dark Graphite Closing Spec Action Band -->
+    <div class="bg-steel text-paper border-t border-rule-dark px-6 lg:px-10 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex flex-wrap items-baseline gap-x-8 gap-y-2">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.1em] text-paper/50">Total Footprint</div>
+          <div class="font-serif text-4xl sm:text-5xl leading-none tracking-tight text-paper mt-1" data-fp-sqft>
+            2,400 <span class="font-mono text-sm uppercase text-barn">SQ FT</span>
+          </div>
+        </div>
+        <div class="hidden sm:block h-10 w-px bg-rule-dark"></div>
+        <div class="font-mono text-xs text-paper/75 space-y-1">
+          <div data-fp-summary>Residential · 40' × 60' × 14'</div>
+          <div class="text-paper/45" data-fp-concrete-note>With Greater Toledo Concrete Slab</div>
+        </div>
+      </div>
+
+      <a
+        href="/contact/?type=Residential&size=40x60x14&concrete=yes"
+        data-fp-cta
+        class="btn-architect btn-primary w-full md:w-auto"
+      >
+        <span>Send Specs For Free Quote</span>
+        <span class="btn-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    function initFootprintPlanner() {
+      document.querySelectorAll('[data-footprint-planner]').forEach((root) => {
+        if (root.dataset.fpBound) return;
+        root.dataset.fpBound = '1';
+
+        const widthEl = root.querySelector('[data-fp-width]');
+        const lengthEl = root.querySelector('[data-fp-length]');
+        const heightEl = root.querySelector('[data-fp-height]');
+        const concreteBtn = root.querySelector('[data-fp-concrete]');
+        const knob = root.querySelector('[data-fp-knob]');
+        const typeBtns = Array.from(root.querySelectorAll('[data-fp-type]'));
+
+        const widthVal = root.querySelector('[data-fp-width-val]');
+        const lengthVal = root.querySelector('[data-fp-length-val]');
+        const heightVal = root.querySelector('[data-fp-height-val]');
+        const specLine = root.querySelector('[data-fp-spec-line]');
+        const spanOut = root.querySelector('[data-fp-span]');
+        const baysOut = root.querySelector('[data-fp-bays]');
+        const peakOut = root.querySelector('[data-fp-peak]');
+        const slabOut = root.querySelector('[data-fp-slab]');
+        const sqftOut = root.querySelector('[data-fp-sqft]');
+        const summaryOut = root.querySelector('[data-fp-summary]');
+        const concreteNote = root.querySelector('[data-fp-concrete-note]');
+        const ctaLink = root.querySelector('[data-fp-cta]');
+        const svgPlan = root.querySelector('[data-svg-plan]');
+        const svgElev = root.querySelector('[data-svg-elev]');
+
+        let state = {
+          type: 'Residential',
+          w: 40,
+          l: 60,
+          h: 14,
+          concrete: true,
+        };
+
+        function render() {
+          const { type, w, l, h, concrete } = state;
+          const sqft = w * l;
+          const bays = Math.max(3, Math.round(l / 8));
+          const peak = (h + (w / 2) * (4 / 12)).toFixed(1);
+          // 4-inch slab cubic yards estimate: (sqft * (4/12)) / 27
+          const yards = Math.round((sqft * (4 / 12)) / 27);
+
+          if (widthVal) widthVal.textContent = `${w} ft`;
+          if (lengthVal) lengthVal.textContent = `${l} ft`;
+          if (heightVal) heightVal.textContent = `${h} ft`;
+          if (specLine) specLine.textContent = `${w}' W × ${l}' L × ${h}' EAVE`;
+          if (spanOut) spanOut.textContent = `${w} FT`;
+          if (baysOut) baysOut.textContent = `${bays} BAYS`;
+          if (peakOut) peakOut.textContent = `${peak} FT`;
+          if (slabOut) slabOut.textContent = concrete ? `~${yards} YD³` : 'EXCLUDED';
+          if (sqftOut) {
+            sqftOut.innerHTML = `${sqft.toLocaleString()} <span class="font-mono text-sm uppercase text-barn">SQ FT</span>`;
+          }
+          if (summaryOut) summaryOut.textContent = `${type} · ${w}' × ${l}' × ${h}'`;
+          if (concreteNote) {
+            concreteNote.textContent = concrete
+              ? 'Includes Greater Toledo Concrete Slab'
+              : 'Structure / Material Package Only';
+          }
+          if (ctaLink) {
+            const params = new URLSearchParams({
+              type,
+              size: `${w}x${l}x${h}`,
+              concrete: concrete ? 'yes' : 'no',
+            });
+            ctaLink.setAttribute('href', `/contact/?${params.toString()}`);
+          }
+
+          // Render Dynamic Plan View SVG
+          if (svgPlan) {
+            const maxW = 260;
+            const maxH = 130;
+            const scale = Math.min(maxW / l, maxH / w);
+            const rectL = Math.max(90, l * scale);
+            const rectW = Math.max(54, w * scale);
+            const x0 = (360 - rectL) / 2;
+            const y0 = (220 - rectW) / 2;
+
+            let posts = '';
+            const bayStep = rectL / bays;
+            for (let i = 0; i <= bays; i++) {
+              const px = x0 + i * bayStep;
+              posts += `<line x1="${px.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${px.toFixed(1)}" y2="${(y0 + rectW).toFixed(1)}" stroke="rgba(246,243,236,0.12)" stroke-dasharray="3 3" />`;
+              posts += `<rect x="${(px - 2.5).toFixed(1)}" y="${(y0 - 2.5).toFixed(1)}" width="5" height="5" fill="#B53024" />`;
+              posts += `<rect x="${(px - 2.5).toFixed(1)}" y="${(y0 + rectW - 2.5).toFixed(1)}" width="5" height="5" fill="#B53024" />`;
+            }
+
+            svgPlan.innerHTML = `
+              ${concrete ? `<rect x="${x0}" y="${y0}" width="${rectL}" height="${rectW}" fill="rgba(246,243,236,0.06)" />` : ''}
+              ${posts}
+              <rect x="${x0}" y="${y0}" width="${rectL}" height="${rectW}" fill="none" stroke="#F6F3EC" stroke-width="1.6" />
+              <line x1="${x0}" y1="${(y0 + rectW / 2).toFixed(1)}" x2="${(x0 + rectL).toFixed(1)}" y2="${(y0 + rectW / 2).toFixed(1)}" stroke="#B53024" stroke-width="1" stroke-dasharray="6 4" opacity="0.7" />
+              <!-- Length dimension line -->
+              <line x1="${x0}" y1="${y0 - 16}" x2="${x0 + rectL}" y2="${y0 - 16}" stroke="rgba(246,243,236,0.45)" stroke-width="1" />
+              <text x="${(x0 + rectL / 2).toFixed(1)}" y="${y0 - 22}" text-anchor="middle" fill="#F6F3EC" font-family="IBM Plex Mono, monospace" font-size="11">${l} FT LENGTH</text>
+              <!-- Width dimension line -->
+              <line x1="${x0 - 16}" y1="${y0}" x2="${x0 - 16}" y2="${y0 + rectW}" stroke="rgba(246,243,236,0.45)" stroke-width="1" />
+              <text x="${x0 - 22}" y="${(y0 + rectW / 2 + 4).toFixed(1)}" text-anchor="middle" fill="#F6F3EC" font-family="IBM Plex Mono, monospace" font-size="10" transform="rotate(-90 ${x0 - 22} ${(y0 + rectW / 2).toFixed(1)})">${w}' SPAN</text>
+              <text x="180" y="206" text-anchor="middle" fill="rgba(246,243,236,0.5)" font-family="IBM Plex Mono, monospace" font-size="9.5">${concrete ? 'POURED CONCRETE SLAB FOOTPRINT' : 'CLEAR-SPAN POST-FRAME LAYOUT'}</text>
+            `;
+          }
+
+          // Render Dynamic Gable Elevation SVG
+          if (svgElev) {
+            const baseW = 80 + ((w - 24) / (80 - 24)) * 90;
+            const wallH = 38 + ((h - 10) / (20 - 10)) * 54;
+            const roofRise = Math.min(48, (baseW / 2) * 0.36);
+            const groundY = 176;
+            const leftX = (240 - baseW) / 2;
+            const rightX = leftX + baseW;
+            const eaveY = groundY - wallH;
+            const peakY = eaveY - roofRise;
+            const doorW = Math.min(baseW * 0.42, 46);
+            const doorH = Math.min(wallH * 0.78, 56);
+
+            svgElev.innerHTML = `
+              <!-- Ground & Footings -->
+              <line x1="16" y1="${groundY}" x2="224" y2="${groundY}" stroke="rgba(246,243,236,0.35)" stroke-width="1" />
+              ${concrete ? `<rect x="${leftX - 4}" y="${groundY}" width="${baseW + 8}" height="6" fill="rgba(246,243,236,0.28)" />` : ''}
+              <!-- Embedded Posts / Footings -->
+              <rect x="${leftX - 2}" y="${groundY}" width="4" height="16" fill="#B53024" opacity="0.85" />
+              <rect x="${rightX - 2}" y="${groundY}" width="4" height="16" fill="#B53024" opacity="0.85" />
+              <!-- Barn Shell -->
+              <polygon points="${leftX},${groundY} ${leftX},${eaveY} 120,${peakY} ${rightX},${eaveY} ${rightX},${groundY}" fill="rgba(246,243,236,0.05)" stroke="#F6F3EC" stroke-width="1.6" />
+              <!-- Roof Truss Webbing -->
+              <line x1="${leftX}" y1="${eaveY}" x2="${rightX}" y2="${eaveY}" stroke="rgba(246,243,236,0.3)" stroke-dasharray="3 3" />
+              <line x1="120" y1="${peakY}" x2="120" y2="${eaveY}" stroke="#B53024" stroke-width="1" opacity="0.7" />
+              <!-- Overhead Bay Door -->
+              <rect x="${(120 - doorW / 2).toFixed(1)}" y="${(groundY - doorH).toFixed(1)}" width="${doorW.toFixed(1)}" height="${doorH.toFixed(1)}" fill="rgba(181,48,36,0.16)" stroke="#B53024" stroke-width="1.2" />
+              <!-- Eave Height Callout -->
+              <line x1="${rightX + 12}" y1="${eaveY}" x2="${rightX + 12}" y2="${groundY}" stroke="rgba(246,243,236,0.45)" stroke-width="1" />
+              <text x="${rightX + 18}" y="${(eaveY + wallH / 2 + 3).toFixed(1)}" fill="#F6F3EC" font-family="IBM Plex Mono, monospace" font-size="9.5">${h}'</text>
+              <text x="120" y="${peakY - 10}" text-anchor="middle" fill="#B53024" font-family="IBM Plex Mono, monospace" font-size="9.5">PEAK ${peak}'</text>
+              <text x="120" y="208" text-anchor="middle" fill="rgba(246,243,236,0.5)" font-family="IBM Plex Mono, monospace" font-size="9.5">POST FOOTINGS · 4:12 TRUSS</text>
+            `;
+          }
+        }
+
+        widthEl?.addEventListener('input', (e) => {
+          state.w = Number(e.target.value);
+          render();
+        });
+        lengthEl?.addEventListener('input', (e) => {
+          state.l = Number(e.target.value);
+          render();
+        });
+        heightEl?.addEventListener('input', (e) => {
+          state.h = Number(e.target.value);
+          render();
+        });
+
+        typeBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.type = btn.getAttribute('data-fp-type') || 'Residential';
+            typeBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('bg-steel', active);
+              b.classList.toggle('text-paper', active);
+              b.classList.toggle('border-steel', active);
+              b.classList.toggle('bg-paper', !active);
+              b.classList.toggle('text-ink', !active);
+              b.classList.toggle('border-rule', !active);
+            });
+            render();
+          });
+        });
+
+        concreteBtn?.addEventListener('click', () => {
+          state.concrete = !state.concrete;
+          concreteBtn.setAttribute('aria-checked', String(state.concrete));
+          concreteBtn.classList.toggle('bg-barn', state.concrete);
+          concreteBtn.classList.toggle('bg-rule', !state.concrete);
+          if (knob) {
+            knob.classList.toggle('left-7', state.concrete);
+            knob.classList.toggle('left-1', !state.concrete);
+          }
+          render();
+        });
+
+        render();
+      });
+    }
+
+    document.addEventListener('astro:page-load', initFootprintPlanner);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initFootprintPlanner);
+    } else {
+      initFootprintPlanner();
+    }
+  })();
+</script>

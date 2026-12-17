@@ -1,0 +1,45 @@
+---
+interface Props {
+  quote: string;
+  author: string;
+  role?: string;
+  tag?: string;
+  dark?: boolean;
+}
+
+const { quote, author, role, tag = 'CLIENT RECORD', dark = false } = Astro.props;
+---
+
+<section class:list={['border-t', dark ? 'bg-steel text-paper border-rule-dark' : 'bg-paper text-ink border-rule']}>
+  <div class:list={[dark ? 'chassis-dark' : 'chassis', 'px-6 lg:px-10 py-16 lg:py-24']}>
+    <div
+      class:list={[
+        'reticle-frame border p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start',
+        dark ? 'border-rule-dark bg-steel-elevated/60' : 'border-rule bg-chalk/45',
+      ]}
+      data-reveal
+    >
+      <div class="lg:col-span-3 space-y-3">
+        <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+          ● {tag}
+        </div>
+        <div class:list={['h-px w-16', dark ? 'bg-rule-dark' : 'bg-rule']} data-rule></div>
+        <p class:list={['font-mono text-[11px] uppercase tracking-[0.06em]', dark ? 'text-paper/55' : 'text-muted']}>
+          Northwest Ohio
+        </p>
+      </div>
+
+      <div class="lg:col-span-9 space-y-6">
+        <blockquote class="font-serif text-2xl sm:text-3xl lg:text-[2.35rem] leading-[1.2] tracking-[-0.015em]">
+          “{quote}”
+        </blockquote>
+        <div class="pt-4 border-t flex flex-wrap items-center justify-between gap-2" class:list={[dark ? 'border-rule-dark' : 'border-rule']}>
+          <div class="font-sans text-sm sm:text-base font-semibold">
+            — {author}{role && (<span class:list={['font-normal', dark ? 'text-paper/65' : 'text-muted']}>, {role}</span>)}
+          </div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-barn">★★★★★</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

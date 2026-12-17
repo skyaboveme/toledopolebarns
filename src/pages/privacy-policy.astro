@@ -1,0 +1,286 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const toc = [
+  { id: 'sec-1', num: '01', title: 'What Information Do We Collect?' },
+  { id: 'sec-2', num: '02', title: 'How Do We Process Your Information?' },
+  { id: 'sec-3', num: '03', title: 'When And With Whom Do We Share Your Personal Information?' },
+  { id: 'sec-4', num: '04', title: 'Do We Use Cookies And Other Tracking Technologies?' },
+  { id: 'sec-5', num: '05', title: 'How Long Do We Keep Your Information?' },
+  { id: 'sec-6', num: '06', title: 'How Do We Keep Your Information Safe?' },
+  { id: 'sec-7', num: '07', title: 'Do We Collect Information From Minors?' },
+  { id: 'sec-8', num: '08', title: 'What Are Your Privacy Rights?' },
+  { id: 'sec-9', num: '09', title: 'Controls For Do-Not-Track Features' },
+  { id: 'sec-10', num: '10', title: 'Do United States Residents Have Specific Privacy Rights?' },
+  { id: 'sec-11', num: '11', title: 'Do We Make Updates To This Notice?' },
+  { id: 'sec-12', num: '12', title: 'How Can You Contact Us About This Notice?' },
+  { id: 'sec-13', num: '13', title: 'How Can You Review, Update, Or Delete Data?' },
+  { id: 'sms-terms', num: '14', title: 'SMS Terms Of Service' },
+];
+
+const categories = [
+  { cat: 'A. Identifiers', ex: 'Contact details such as name, address, telephone number, email address, IP address, etc.', collected: 'YES' },
+  { cat: 'B. Personal information as defined in the California Customer Records statute', ex: 'Name, contact information, education, employment, employment history, financial information', collected: 'YES' },
+  { cat: 'C. Protected classification characteristics', ex: 'Gender, age, date of birth, race, ethnicity, national origin, marital status, etc.', collected: 'NO' },
+  { cat: 'D. Commercial information', ex: 'Transaction information, purchase history, financial details, payment information', collected: 'NO' },
+  { cat: 'E. Biometric information', ex: 'Fingerprints, voiceprints', collected: 'NO' },
+  { cat: 'F. Internet or other similar network activity', ex: 'Browsing history, search history, online behavior, etc.', collected: 'NO' },
+  { cat: 'G. Geolocation data', ex: 'Device location', collected: 'NO' },
+  { cat: 'H. Audio, electronic, sensory, or similar information', ex: 'Images and audio/video recordings related to our business activities', collected: 'NO' },
+  { cat: 'I. Professional or employment-related information', ex: 'Business contact details, work history, professional qualifications', collected: 'NO' },
+  { cat: 'J. Education Information', ex: 'Student records and directory information', collected: 'NO' },
+  { cat: 'K. Inferences drawn from collected personal information', ex: 'Profiles or summaries about an individual’s preferences and characteristics', collected: 'NO' },
+  { cat: 'L. Sensitive personal Information', ex: '(Not applicable)', collected: 'NO' },
+];
+---
+
+<Layout
+  title="Privacy Policy - Toledo Pole Barns"
+  description="Privacy Notice and SMS Terms of Service for Toledo Pole Barns."
+  currentPath="/privacy-policy/"
+>
+  <section class="border-b border-rule bg-chalk/60">
+    <div class="chassis px-6 lg:px-10 py-16 lg:py-22 space-y-4">
+      <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+        LEGAL &amp; COMPLIANCE · LAST UPDATED MAY 12, 2025
+      </div>
+      <h1 class="font-serif text-5xl sm:text-6xl leading-[0.98] tracking-[-0.025em] text-ink">
+        Privacy Policy
+      </h1>
+      <p class="text-base text-muted max-w-2xl leading-relaxed">
+        This Privacy Notice for Toledo Pole Barns (“we,” “us,” or “our”) describes how and why we might access, collect, store, use, and/or share (“process”) your personal information when you use our services.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-paper">
+    <div class="chassis grid grid-cols-1 lg:grid-cols-12 items-start">
+      <!-- Sticky Architectural Table of Contents -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-28 border-b lg:border-b-0 lg:border-r border-rule p-6 lg:p-10 bg-chalk/25">
+        <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn mb-5">
+          TABLE OF CONTENTS
+        </div>
+        <nav aria-label="Privacy policy sections">
+          <ol class="space-y-2.5">
+            {toc.map((item) => (
+              <li>
+                <a
+                  href={`#${item.id}`}
+                  class="group flex items-baseline gap-3 text-xs sm:text-sm text-muted hover:text-ink transition-colors"
+                >
+                  <span class="font-mono text-[10px] text-barn shrink-0">{item.num}</span>
+                  <span class="group-hover:underline">{item.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </aside>
+
+      <!-- Full Verbatim Policy Content -->
+      <article class="lg:col-span-8 p-6 sm:p-10 lg:p-14 space-y-12 text-sm sm:text-base text-muted leading-relaxed">
+        <div class="space-y-4 pb-8 border-b border-rule">
+          <p>
+            This Privacy Notice for Toledo Pole Barns (“we,” “us,” or “our”) describes how and why we might access, collect, store, use, and/or share (“process”) your personal information when you use our services, including when you:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5 text-ink">
+            <li>Visit our website at https://toledopolebarns.com/ or any website of ours that links to this Privacy Notice.</li>
+            <li>Engage with us in other related ways, including any sales, marketing, or events.</li>
+          </ul>
+          <p>
+            <strong class="text-ink">Questions or concerns?</strong> Reading this Privacy Notice will help you understand your privacy rights and choices. We are responsible for making decisions about how your personal information is processed. If you do not agree with our policies and practices, please do not use our Services. If you still have any questions or concerns, please contact us at{' '}
+            <a href="mailto:contact@esbtoledo.com" class="text-ink underline hover:text-barn">contact@esbtoledo.com</a>.
+          </p>
+        </div>
+
+        <!-- Summary of Key Points -->
+        <div class="space-y-4 pb-8 border-b border-rule">
+          <h2 class="font-serif text-3xl text-ink">Summary of Key Points</h2>
+          <p class="italic text-ink/80">
+            In Short: This summary provides key points from our Privacy Notice, but you can find out more details about any of these topics by using our table of contents.
+          </p>
+          <p><strong class="text-ink">What personal information do we process?</strong> When you visit, use, or navigate our Services, we may process personal information depending on how you interact with us and the Services, the choices you make, and the products and features you use.</p>
+          <p><strong class="text-ink">Do we process any sensitive personal information?</strong> Some of the information may be considered “special” or “sensitive” in certain jurisdictions, for example your racial or ethnic origins, sexual orientation, and religious beliefs. We do not process sensitive personal information.</p>
+          <p><strong class="text-ink">Do we collect any information from third parties?</strong> We do not collect any information from third parties.</p>
+          <p><strong class="text-ink">How do we process your information?</strong> We process your information to provide, improve, and administer our Services, communicate with you, for security and fraud prevention, and to comply with law. We may also process your information for other purposes with your consent. We process your information only when we have a valid legal reason to do so.</p>
+          <p><strong class="text-ink">In what situations and with which parties do we share personal information?</strong> We may share information in specific situations and with specific third parties.</p>
+          <p><strong class="text-ink">How do we keep your information safe?</strong> We have adequate organizational and technical processes in place to protect your personal information. However, no electronic transmission over the internet or information storage technology can be guaranteed 100% secure, so we cannot promise or guarantee that hackers, cybercriminals, or other unauthorized third parties will not defeat our security and improperly collect, access, steal, or modify your information.</p>
+          <p><strong class="text-ink">What are your rights?</strong> Depending on where you are located, the applicable privacy law may give you certain rights regarding your personal information.</p>
+          <p><strong class="text-ink">How do you exercise your rights?</strong> The easiest way to exercise your rights is by visiting <a href="/contact/" class="text-ink underline hover:text-barn">https://toledopolebarns.com/contact/</a>, or by contacting us. We will consider and act upon any request in accordance with applicable data protection laws.</p>
+        </div>
+
+        <section id="sec-1" class="space-y-4 scroll-mt-28">
+          <h2 class="font-serif text-3xl text-ink">1. What Information Do We Collect?</h2>
+          <h3 class="font-sans text-base font-semibold text-ink">Personal information you disclose to us</h3>
+          <p><strong class="text-ink">In Short:</strong> We collect personal information that you provide to us.</p>
+          <p>We collect personal information that you voluntarily provide when you express an interest in obtaining information about us or our products and Services, when you participate in activities on our Services, or when you contact us.</p>
+          <p><strong class="text-ink">Personal Information Provided by You.</strong> The personal information we collect may include, for example:</p>
+          <ul class="list-disc pl-5 space-y-1 text-ink">
+            <li>names</li>
+            <li>phone numbers</li>
+            <li>email addresses</li>
+          </ul>
+          <p><strong class="text-ink">Sensitive Information.</strong> We do not process sensitive information.</p>
+          <p>All personal information that you provide must be true, complete, and accurate, and you must notify us of any changes.</p>
+        </section>
+
+        <section id="sec-2" class="space-y-4 scroll-mt-28 pt-8 border-t border-rule">
+          <h2 class="font-serif text-3xl text-ink">2. How Do We Process Your Information?</h2>
+          <p><strong class="text-ink">In Short:</strong> We process your information to provide, improve, and administer our Services, communicate with you, for security and fraud prevention, and to comply with law. We may also process your information for other purposes with your consent.</p>
+          <p>We process your personal information for a variety of reasons, including:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong class="text-ink">To deliver and facilitate delivery of services to you.</strong> We use your information to provide the service you request.</li>
+            <li><strong class="text-ink">To respond to user inquiries and offer support.</strong> We process your information to answer questions and resolve issues.</li>
+            <li><strong class="text-ink">To send administrative information.</strong> We may send you details about our products, changes to our terms, and other related updates.</li>
+            <li><strong class="text-ink">To request feedback.</strong> We may use your information when requesting feedback and contacting you about your use of our Services.</li>
+            <li><strong class="text-ink">To comply with legal obligations.</strong> We process your information to meet legal requirements and defend our rights.</li>
+          </ul>
+        </section>
+
+        <section id="sec-3" class="space-y-4 scroll-mt-28 pt-8 border-t border-rule">
+          <h2 class="font-serif text-3xl text-ink">3. When And With Whom Do We Share Your Personal Information?</h2>
+          <p><strong class="text-ink">In Short:</strong> We may share your information in specific situations and with particular third parties.</p>
+          <p>We may share or transfer your information in situations such as during business transfers (e.g. mergers, sales, or acquisitions).</p>
+        </section>
+
+        <section id="sec-4" class="space-y-4 scroll-mt-28 pt-8 border-t border-rule">
+          <h2 class="font-serif text-3xl text-ink">4. Do We Use Cookies And Other Tracking Technologies?</h2>
+          <p><strong class="text-ink">In Short:</strong> We may use cookies and similar tracking technologies to collect and store your information.</p>
+          <p>We use cookies, web beacons, pixels, and similar technologies to gather information when you interact with our Services. These tools help maintain security, fix bugs, save your preferences, and enable basic site functions.</p>
+          <p>We also allow third parties and service providers to use tracking technologies for analytics and advertising purposes. You may opt out of certain tracking technologies by following the instructions provided by those third parties.</p>
+          <p><strong class="text-ink">Google Analytics.</strong> We may share your information with Google Analytics to track and analyze usage of our Services. To opt out of Google Analytics tracking, visit <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" class="underline text-ink hover:text-barn">https://tools.google.com/dlpage/gaoptout</a> or adjust your Ads Settings.</p>
+        </section>
+
+        <section id="sec-5" class="space-y-4 scroll-mt-28 pt-8 border-t border-rule">
+          <h2 class="font-serif text-3xl text-ink">5. How Long Do We Keep Your Information?</h2>
+          <p><strong class="text-ink">In Short:</strong> We keep your information for as long as necessary to fulfill the purposes outlined in this Privacy Notice unless otherwise required by law.</p>
+          <p>We retain personal information only as long as needed for the purposes described herein or as required by law. When there is no longer a legitimate business need, we will delete or anonymize your data.</p>
+        </section>
+
+        <section id="sec-6" class="space-y-4 scroll-mt-28 pt-8 border-t border-rule">
+          <h2 class="font-serif text-3xl text-ink">6. How Do We Keep Your Information Safe?</h2>
+          <p><strong class="text-ink">In Short:</strong> We protect your personal information through a combination of organizational and technical security measures.</p>
+          <p>Although we have implemented appropriate security measures, no electronic transmission or storage system is completely secure. Therefore, we cannot guarantee complete protection against unauthorized third parties.</p>
+        </section>
+
+        <section id="sec-7" class="space-y-4 scroll-mt-28 pt-8 border-t border-rule">
+          <h2 class="font-serif text-3xl text-ink">7. Do We Collect Information From Minors?</h2>
+          <p><strong class="text-ink">In Short:</strong> We do not knowingly collect data from or market to children under 18.</p>
+          <p>We do not knowingly collect, solicit, or sell personal information from children under 18. If we discover that we have inadvertently collected data from a minor, we will take steps to delete it.</p>
+        </section>
+
+        <section id="sec-8" class="space-y-4 scroll-mt-28 pt-8 border-t border-rule">
+          <h2 class="font-serif text-3xl text-ink">8. What Are Your Privacy Rights?</h2>
+          <p><strong class="text-ink">In Short:</strong> Depending on your location, you may have rights to review, change, or terminate your account and data.</p>
+          <h3 class="font-sans text-base font-semibold text-ink">Withdrawing your consent</h3>
+          <p>If we are relying on your consent to process your personal information, you have the right to withdraw that consent at any time by contacting us (see How Can You Contact Us About This Notice?). Withdrawal will not affect the lawfulness of processing before its withdrawal.</p>
+        </section>
+
+        <section id="sec-9" class="space-y-4 scroll-mt-28 pt-8 border-t border-rule">
+          <h2 class="font-serif text-3xl text-ink">9. Controls For Do-Not-Track Features</h2>
+          <p>Most browsers and some mobile operating systems include a Do-Not-Track (“DNT”) feature. However, there is no standard for recognizing or implementing DNT signals, so we do not currently respond to them. If a standard is adopted in the future, we will update our practices accordingly.</p>
+        </section>
+
+        <section id="sec-10" class="space-y-5 scroll-mt-28 pt-8 border-t border-rule">
+          <h2 class="font-serif text-3xl text-ink">10. Do United States Residents Have Specific Privacy Rights?</h2>
+          <p><strong class="text-ink">In Short:</strong> If you are a resident of certain US states, you may have the right to request details about the personal information we hold about you, to correct inaccuracies, or to delete your data.</p>
+          <h3 class="font-sans text-base font-semibold text-ink">Categories of Personal Information We Collect</h3>
+          <p>We have collected the following categories of personal information in the past 12 months:</p>
+
+          <div class="overflow-x-auto border border-rule">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-chalk border-b border-rule font-mono text-[11px] uppercase tracking-[0.07em] text-ink">
+                  <th class="p-3 border-r border-rule">Category</th>
+                  <th class="p-3 border-r border-rule">Examples</th>
+                  <th class="p-3">Collected</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rule">
+                {categories.map((row) => (
+                  <tr>
+                    <td class="p-3 border-r border-rule font-medium text-ink">{row.cat}</td>
+                    <td class="p-3 border-r border-rule">{row.ex}</td>
+                    <td class:list={['p-3 font-mono font-medium', row.collected === 'YES' ? 'text-barn' : 'text-muted']}>
+                      {row.collected}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p>We may also collect other personal information when you interact with us in person, online, by phone, or by mail, such as when you:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Receive help through our customer support channels</li>
+            <li>Participate in customer surveys or contests</li>
+            <li>Interact with us to facilitate the delivery of our Services and respond to inquiries</li>
+          </ul>
+          <p>We will use and retain the collected personal information as needed to provide the Services or for:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Category A – As long as the business is operating</li>
+            <li>Category B – As long as the business is operational</li>
+          </ul>
+
+          <h3 class="font-sans text-base font-semibold text-ink">Sources of Personal Information</h3>
+          <p>Learn more about the sources of personal information we collect in the “WHAT INFORMATION DO WE COLLECT?” section. We may disclose your personal information with our service providers under a written contract.</p>
+
+          <h3 class="font-sans text-base font-semibold text-ink">Your Rights</h3>
+          <p>You have rights under certain US state data protection laws. These include:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Right to know whether we are processing your personal data.</li>
+            <li>Right to access your personal data.</li>
+            <li>Right to correct inaccuracies in your data.</li>
+            <li>Right to request deletion of your personal data.</li>
+            <li>Right to obtain a copy of the data you shared with us.</li>
+            <li>Right to non-discrimination for exercising your rights.</li>
+            <li>Right to opt out of processing your data for targeted advertising, sale, or profiling.</li>
+          </ul>
+          <p>Depending on your state, you may have additional rights, such as obtaining lists of third parties with whom we’ve shared your information.</p>
+
+          <h3 class="font-sans text-base font-semibold text-ink">How to Exercise Your Rights</h3>
+          <p>To exercise your rights, please contact us by visiting <a href="/contact/" class="underline text-ink hover:text-barn">https://toledopolebarns.com/contact/</a>, by emailing <a href="mailto:contact@esbtoledo.com" class="underline text-ink hover:text-barn">contact@esbtoledo.com</a>, or by using the contact details provided below. Under certain US state laws, you may designate an authorized agent to submit a request on your behalf. We may require proof of authorization.</p>
+
+          <h3 class="font-sans text-base font-semibold text-ink">Request Verification</h3>
+          <p>Upon receiving your request, we will verify your identity using the information you provide. If needed, we may ask for additional details for verification and security purposes.</p>
+
+          <h3 class="font-sans text-base font-semibold text-ink">Appeals</h3>
+          <p>If we decline your request, you may appeal our decision by emailing <a href="mailto:contact@esbtoledo.com" class="underline text-ink hover:text-barn">contact@esbtoledo.com</a>. We will inform you in writing of our decision and the reasons behind it.</p>
+
+          <h3 class="font-sans text-base font-semibold text-ink">California “Shine The Light” Law</h3>
+          <p>California Civil Code Section 1798.83 (“Shine The Light”) permits California residents to request, once a year and free of charge, details about personal information disclosed to third parties for direct marketing. To make such a request, please submit it in writing using the contact details provided in the “HOW CAN YOU CONTACT US ABOUT THIS NOTICE?” section.</p>
+        </section>
+
+        <section id="sec-11" class="space-y-4 scroll-mt-28 pt-8 border-t border-rule">
+          <h2 class="font-serif text-3xl text-ink">11. Do We Make Updates To This Notice?</h2>
+          <p><strong class="text-ink">In Short:</strong> Yes, we will update this notice as necessary to remain compliant with relevant laws.</p>
+          <p>We may update this Privacy Notice periodically. The updated version will show a revised date at the top. Material changes may be communicated via a prominent notice or direct notification.</p>
+        </section>
+
+        <section id="sec-12" class="space-y-4 scroll-mt-28 pt-8 border-t border-rule">
+          <h2 class="font-serif text-3xl text-ink">12. How Can You Contact Us About This Notice?</h2>
+          <p>If you have any questions or comments about this notice, you may email us at <a href="mailto:contact@esbtoledo.com" class="underline text-ink hover:text-barn">contact@esbtoledo.com</a> or contact us by post at:</p>
+          <address class="not-italic p-4 border border-rule bg-chalk/40 font-mono text-xs text-ink">
+            Toledo Pole Barns<br />
+            3232 Central Park West Suite B<br />
+            Toledo, OH 43617<br />
+            United States
+          </address>
+        </section>
+
+        <section id="sec-13" class="space-y-4 scroll-mt-28 pt-8 border-t border-rule">
+          <h2 class="font-serif text-3xl text-ink">13. How Can You Review, Update, Or Delete The Data We Collect From You?</h2>
+          <p>Depending on the applicable laws in your country or US state, you may have the right to access, correct, or delete your personal information or withdraw your consent. To make such a request, please visit <a href="/contact/" class="underline text-ink hover:text-barn">https://toledopolebarns.com/contact/</a>.</p>
+        </section>
+
+        <section id="sms-terms" class="space-y-4 scroll-mt-28 pt-8 border-t border-rule bg-chalk/45 p-6 border border-rule">
+          <h2 class="font-serif text-3xl text-ink">14. SMS Terms Of Service</h2>
+          <p class="text-ink">
+            By opting into SMS from a web form or other medium, you are agreeing to receive SMS messages from Toledo Pole Barns. This includes SMS messages for building proposals, appointment reminders, marketing, and billing notifications. Message frequency varies. Message and data rates may apply. Your mobile opt-in data will not be shared with third parties or affiliates without your consent. For more details, see our privacy policy at{' '}
+            <a href="/privacy-policy/" class="underline hover:text-barn">https://toledopolebarns.com/privacy-policy/</a>. Message HELP for help. Reply STOP to any messages to opt out.
+          </p>
+        </section>
+      </article>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import ProjectGallery from '../components/ProjectGallery.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { GALLERIES, SITE } from '../data/site';
+
+const packageIncludes = [
+  { code: '01', item: 'Detailed Building Prints', desc: 'Adaptable plans tailored to your dimensions & site' },
+  { code: '02', item: 'High-Quality Lumber', desc: 'Structural framing posts, girts, and purlins' },
+  { code: '03', item: 'Engineered Steel Trusses', desc: 'Clear-span roof trusses built for Midwest loads' },
+  { code: '04', item: 'Durable Roofing & Siding', desc: 'Coordinated steel panels, trim & fastener systems' },
+  { code: '05', item: 'Color & Design Consultation', desc: 'Personalized exterior appearance guidance included' },
+  { code: '06', item: 'Mid-Project On-Site Check', desc: 'On-site DIY consultation to keep your build on track' },
+];
+---
+
+<Layout
+  title="Material Packages | Toledo Pole Barns"
+  description="Our team provides adaptable plans and exterior appearances to customize your pole barn. Discover our material packages and complimentary consultation services."
+  currentPath="/material-packages/"
+>
+  <PageHero
+    index="04"
+    eyebrow="COMPLETE DIY & BUILDER KITS"
+    title="Material Packages"
+    subtitle="Our material packages provide adaptable plans and exterior appearances to meet your unique style and space requirements. From high-quality lumber and steel trusses to durable roofing and siding materials, we include everything you need."
+    image="/images/materials/material-packaging-hero.jpg"
+    imageAlt="Pole Barn Material Packaging"
+    ctaLabel="Request A Quote"
+    ctaHref="/contact/?type=Material+Package"
+    specLines={[
+      { label: 'PLANS', value: 'Detailed Building Prints' },
+      { label: 'MATERIALS', value: 'Lumber, Trusses, Steel' },
+      { label: 'COLOR SPEC', value: 'Personalized Consultation' },
+      { label: 'FIELD SUPPORT', value: 'Mid-Project On-Site Visit' },
+    ]}
+  />
+
+  <!-- Package Overview + Included Kit Components Grid -->
+  <section class="border-b border-rule bg-paper">
+    <div class="chassis px-6 lg:px-10 py-16 lg:py-22 space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end" data-reveal>
+        <div class="lg:col-span-7 space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+            (01) EVERYTHING YOU NEED TO BUILD
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl leading-[1.02] text-ink">
+            Save both time and money with complete, plan-matched packages.
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-base text-muted leading-relaxed">
+            With our detailed building prints and quality materials, you can confidently embark on your pole barn construction journey, saving both time and money.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-rule">
+        {packageIncludes.map((kit, idx) => (
+          <div class="p-7 border-r border-b border-rule bg-chalk/30 hover:bg-chalk transition-colors space-y-2.5" data-reveal data-delay={idx * 60}>
+            <div class="font-mono text-[11px] text-barn">{kit.code}</div>
+            <h3 class="font-serif text-2xl text-ink">{kit.item}</h3>
+            <p class="text-sm text-muted leading-relaxed">{kit.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Two Verbatim Consultation Services -->
+  <section class="border-b border-rule bg-chalk/45">
+    <div class="chassis grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-rule">
+      <article class="p-8 sm:p-12 lg:p-16 space-y-5" data-reveal>
+        <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+          (02.1) INCLUDED WITH EVERY PACKAGE
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl leading-[1.03] text-ink">
+          Personalized Consultation Service
+        </h2>
+        <div class="h-px w-16 bg-rule" data-rule></div>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">
+          We offer a personalized consultation service to help you pick the perfect colors and design for your pole barn – this service is included in every one of our comprehensive material packages. Our experienced team is here to assist you in making informed choices that suit your aesthetic preferences and functional needs. Whether you’re looking for a classic, rustic appearance or a modern, sleek design, we’ll work closely with you to create a pole barn that reflects your vision.
+        </p>
+      </article>
+
+      <article class="p-8 sm:p-12 lg:p-16 space-y-5 bg-paper" data-reveal data-delay="90">
+        <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+          (02.2) FIELD CHECKPOINT
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl leading-[1.03] text-ink">
+          DIY Consultation Service
+        </h2>
+        <div class="h-px w-16 bg-rule" data-rule></div>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">
+          Toledo Pole Barns builds steel structures for businesses of any size. We specialize in providing building warehouses, office buildings, and retail metal buildings with top-quality steel for both commercial and industrial use. Our package includes a mid project on-site consultation to ensure your build is where it needs to be. Regardless of size or specifications, Toledo Pole Barns can design and construct a commercial steel building to fit your needs.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Material Packages & Architectural Drawings Gallery -->
+  <ProjectGallery
+    id="materials-gallery"
+    index="03"
+    heading="Toledo Pole Barn Material Packages"
+    intro="Inspect sample building prints, material staging, and completed exterior finish combinations."
+    items={GALLERIES.materials}
+    initialVisible={12}
+  />
+
+  <ClosingCTA
+    index="SCHEDULE CONSULTATION"
+    heading="Contact us today to schedule a consultation and let us help turn your pole barn project into a stunning reality!"
+    subheading="Review blueprints, exterior steel colors, and full material package pricing with our Toledo estimating team."
+    ctaLabel="Request Consultation"
+    ctaHref="/contact/?type=Material+Package"
+    image={SITE.ctaSecondaryPhoto}
+  />
+</Layout>

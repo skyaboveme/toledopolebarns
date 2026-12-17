@@ -1,0 +1,116 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import ProjectGallery from '../components/ProjectGallery.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { GALLERIES } from '../data/site';
+
+const concreteServices = [
+  {
+    index: '01',
+    title: 'Decorative Concrete',
+    copy: 'Elevate your property with our range of decorative concrete options, including stamped concrete, stained concrete, exposed aggregate, and more, creating visually stunning surfaces that reflect your unique style.',
+    tag: 'STAMPED · STAINED · EXPOSED AGGREGATE',
+  },
+  {
+    index: '02',
+    title: 'Driveways',
+    copy: 'Enhance curb appeal and durability with our skillfully designed and finished driveways, blending functionality with eye-catching design elements.',
+    tag: 'RESIDENTIAL & COMMERCIAL APPROACHES',
+  },
+  {
+    index: '03',
+    title: 'Patios',
+    copy: 'Create inviting outdoor spaces with our decorative concrete solutions, combining beauty and durability for an appealing and long-lasting entertainment area.',
+    tag: 'OUTDOOR LIVING & ENTERTAINMENT',
+  },
+  {
+    index: '04',
+    title: 'Sidewalks & Walkways',
+    copy: 'Add charm and safety to your property with intricately designed concrete walkways that showcase both craftsmanship and resilience.',
+    tag: 'PRECISION GRADING & FINISH',
+  },
+  {
+    index: '05',
+    title: 'Slabs',
+    copy: 'Whether for garages, Pole Barns, or other structures, count on us for flawlessly executed concrete slabs built to withstand heavy loads.',
+    tag: 'HEAVY-LOAD POLE BARN & GARAGE FLOORS',
+  },
+];
+---
+
+<Layout
+  title="Concrete - Toledo Pole Barns"
+  description="Residential and Commercial Concrete Contractors providing quality decorative concrete, driveways, patios, sidewalks, walkways, and slabs in the Greater Toledo Area."
+  currentPath="/concrete/"
+>
+  <PageHero
+    index="05"
+    eyebrow="CONCRETE SERVICES"
+    title="Residential and Commercial Concrete Contractors"
+    subtitle="Providing Quality Concrete Services in the Greater Toledo Area. Concrete is renowned for its durability and longevity."
+    image="/images/concrete/Concrete-Driveway-2-rotated.jpg"
+    imageAlt="Concrete Driveway"
+    ctaLabel="Request A Quote"
+    ctaHref="/contact/?type=Concrete+Services"
+    specLines={[
+      { label: 'APPLICATIONS', value: 'Slabs, Driveways, Patios' },
+      { label: 'DECORATIVE', value: 'Stamped, Stained, Aggregate' },
+      { label: 'RATING', value: 'Heavy-Load Structural Slabs' },
+      { label: 'PORTFOLIO', value: `${GALLERIES.concrete.length} Concrete Plates` },
+    ]}
+  />
+
+  <!-- Intro & 5-Service Architectural Catalogue -->
+  <section class="border-b border-rule bg-paper">
+    <div class="chassis">
+      <div class="px-6 lg:px-10 py-14 border-b border-rule grid grid-cols-1 lg:grid-cols-12 gap-8 items-end" data-reveal>
+        <div class="lg:col-span-7 space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+            (01) CONCRETE CAPABILITIES
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl leading-[1.03] text-ink">
+            Concrete is renowned for its durability and longevity.
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-base text-muted leading-relaxed">
+            Types of concrete include decorative concrete, driveways, patios, sidewalks and walkways, and slabs.
+          </p>
+        </div>
+      </div>
+
+      <!-- Ruled Architectural Index of All 5 Concrete Services -->
+      <div class="divide-y divide-rule">
+        {concreteServices.map((svc, idx) => (
+          <article class="grid grid-cols-1 lg:grid-cols-12 items-baseline px-6 lg:px-10 py-9 hover:bg-chalk/45 transition-colors" data-reveal data-delay={idx * 60}>
+            <div class="lg:col-span-1 font-mono text-xs text-barn mb-2 lg:mb-0">
+              ({svc.index})
+            </div>
+            <div class="lg:col-span-4 mb-3 lg:mb-0 pr-6">
+              <h3 class="font-serif text-3xl sm:text-4xl text-ink">{svc.title}</h3>
+              <div class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted mt-1.5">
+                {svc.tag}
+              </div>
+            </div>
+            <div class="lg:col-span-7">
+              <p class="text-base sm:text-lg text-muted leading-relaxed">{svc.copy}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Full 12-Photo Concrete Gallery -->
+  <ProjectGallery
+    id="concrete-gallery"
+    index="02"
+    heading="Toledo Pole Barn Concrete Projects"
+    intro="Stamped patios, driveways, walkways, and heavy-load pole barn slabs poured across Greater Toledo."
+    items={GALLERIES.concrete}
+    initialVisible={12}
+  />
+
+  <ClosingCTA />
+</Layout>

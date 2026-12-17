@@ -1,0 +1,416 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FootprintVisualizer from '../components/FootprintVisualizer.astro';
+import TestimonialPlate from '../components/TestimonialPlate.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { SITE, HOME_DIVISIONS, TESTIMONIALS } from '../data/site';
+
+const tickerItems = [
+  'RESIDENTIAL POLE BARNS',
+  'COMMERCIAL & INDUSTRIAL STEEL',
+  'AGRICULTURAL & EQUESTRIAN',
+  'C-CHANNEL & COLD-FORMED STEEL',
+  'ADAPTABLE MATERIAL PACKAGES',
+  'RESIDENTIAL & COMMERCIAL CONCRETE',
+  'GREATER TOLEDO, OHIO',
+];
+---
+
+<Layout
+  title="Toledo Pole Barns"
+  description="We specialize in residential and commercial pole barn structures. View our past designs and learn more about our materials packages."
+  currentPath="/"
+>
+  <!-- HERO: Andercore + Aker Full-Bleed Architectural Composition -->
+  <section class="relative bg-steel text-paper border-b border-rule-dark overflow-hidden">
+    <!-- Real Toledo Pole Barns hero photography (responsive desktop/mobile crops from live site) -->
+    <div class="absolute inset-0 overflow-hidden">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/images/home/home-hero-mobile.jpg" />
+        <img
+          src="/images/home/home-hero2-1.jpg"
+          alt="Toledo Pole Barns custom post-frame structure"
+          data-parallax="0.14"
+          class="w-full h-full object-cover object-center scale-105 opacity-78"
+        />
+      </picture>
+      <!-- Grounded bottom & left architectural scrim (never muddy full-screen purple blur) -->
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-steel via-steel/55 to-steel/20"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-steel/85 via-steel/35 to-transparent"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <div class="relative z-10 chassis-dark px-6 lg:px-10 pt-24 pb-12 lg:pt-36 lg:pb-16 min-h-[82vh] flex flex-col justify-between">
+      <!-- Top Architectural Metadata Tag -->
+      <div class="hero-enter hero-delay-1 flex flex-wrap items-center justify-between gap-4 border-b border-paper/15 pb-5">
+        <div class="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-paper/80">
+          <span class="w-2 h-2 bg-barn"></span>
+          <span>POST-FRAME &amp; STEEL CONSTRUCTION · GREATER TOLEDO, OH</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.1em] text-paper/65">
+          <span>RESIDENTIAL</span>
+          <span class="text-paper/30">/</span>
+          <span>COMMERCIAL</span>
+          <span class="text-paper/30">/</span>
+          <span>AG &amp; EQUESTRIAN</span>
+          <span class="text-paper/30">/</span>
+          <span>CONCRETE</span>
+        </div>
+      </div>
+
+      <!-- Bottom-Anchored Asymmetric Hero Split (Aker + Andercore) -->
+      <div class="pt-16 lg:pt-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-8 space-y-6">
+          <h1 class="hero-enter hero-delay-2 font-serif text-[clamp(2.9rem,6.4vw,5.85rem)] leading-[0.95] tracking-[-0.025em] text-paper max-w-4xl">
+            Creating affordable, durable, and attractive pole barn structures
+          </h1>
+
+          <p class="hero-enter hero-delay-3 text-base sm:text-lg text-paper/80 max-w-xl leading-relaxed">
+            Built by Northwest Ohio craftsmen—from residential garages, man caves, and indoor courts to commercial steel warehouses, riding arenas, material packages, and heavy-load concrete slabs.
+          </p>
+
+          <div class="hero-enter hero-delay-4 pt-2 flex flex-wrap items-center gap-4">
+            <a href="/contact/" class="btn-architect btn-primary">
+              <span>Request A Quote</span>
+              <span class="btn-arrow">→</span>
+            </a>
+            <a href="/services/" class="btn-architect btn-outline-light">
+              <span>Our Services &amp; Process</span>
+              <span class="btn-arrow">+</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom-Right Interactive Division Selector Card -->
+        <div class="lg:col-span-4 hero-enter hero-delay-4">
+          <div class="reticle-frame bg-steel/90 backdrop-blur-md border border-rule-dark p-5 sm:p-6">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.1em] text-paper/55 pb-3 border-b border-rule-dark">
+              <span>EXPLORE DIVISIONS</span>
+              <span class="text-barn">01 — 05</span>
+            </div>
+            <ul class="divide-y divide-rule-dark">
+              {HOME_DIVISIONS.map((div) => (
+                <li>
+                  <a
+                    href={div.href}
+                    class="group py-3 flex items-center justify-between gap-3 text-sm text-paper/85 hover:text-paper transition-colors"
+                  >
+                    <span class="flex items-center gap-3">
+                      <span class="font-mono text-[10px] text-barn">{div.index}</span>
+                      <span class="font-medium">{div.title}</span>
+                    </span>
+                    <span class="font-mono text-xs text-paper/45 group-hover:text-barn group-hover:translate-x-1 transition-all">
+                      →
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architectural Specification Ticker -->
+  <div class="ticker-wrap border-b border-rule bg-chalk overflow-hidden py-3.5">
+    <div class="ticker-track">
+      {[0, 1].map(() => (
+        <div class="flex items-center shrink-0">
+          {tickerItems.map((label) => (
+            <span class="inline-flex items-center font-mono text-[11px] uppercase tracking-[0.12em] text-ink/80 px-6">
+              <span class="w-1.5 h-1.5 bg-barn mr-4"></span>
+              {label}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Aker + Farm Minerals Inspired Open Ruled Proof Ledger (Zero Boxed KPI Clutter) -->
+  <section class="border-b border-rule bg-paper">
+    <div class="chassis grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-rule">
+      <div class="p-7 lg:p-9 space-y-3" data-reveal>
+        <div class="font-mono text-[10px] uppercase tracking-[0.1em] text-barn">01 · HERITAGE</div>
+        <div class="font-serif text-5xl lg:text-6xl leading-none tracking-tight text-ink">100s</div>
+        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+          Pole barns, garages, decks, and custom buildings crafted by owner Amos Schwartz &amp; crew.
+        </p>
+      </div>
+      <div class="p-7 lg:p-9 space-y-3" data-reveal data-delay="70">
+        <div class="font-mono text-[10px] uppercase tracking-[0.1em] text-barn">02 · SCOPE</div>
+        <div class="font-serif text-5xl lg:text-6xl leading-none tracking-tight text-ink">05</div>
+        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+          Dedicated divisions: Residential, Commercial, Agricultural &amp; Equestrian, Material Packages, and Concrete.
+        </p>
+      </div>
+      <div class="p-7 lg:p-9 space-y-3" data-reveal data-delay="140">
+        <div class="font-mono text-[10px] uppercase tracking-[0.1em] text-barn">03 · FRAMING</div>
+        <div class="font-serif text-5xl lg:text-6xl leading-none tracking-tight text-ink">Clear</div>
+        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+          Wood post-frame, embedded concrete footings, C-channel steel &amp; cold-formed clear-span structures.
+        </p>
+      </div>
+      <div class="p-7 lg:p-9 space-y-3" data-reveal data-delay="210">
+        <div class="font-mono text-[10px] uppercase tracking-[0.1em] text-barn">04 · ACCREDITED</div>
+        <div class="font-serif text-5xl lg:text-6xl leading-none tracking-tight text-ink">BBB</div>
+        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+          Rooted in Toledo, Ohio on Central Ave.—backed by transparent estimates and direct project foremen.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SECTOR STAGE (Andercore Audience Switcher Pattern) -->
+  <section class="border-b border-rule bg-chalk/60" data-sector-switcher>
+    <div class="chassis px-6 lg:px-10 py-14 lg:py-20">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-rule" data-reveal>
+        <div class="space-y-2.5">
+          <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">(01) STRUCTURE INDEX</div>
+          <h2 class="font-serif text-4xl sm:text-5xl leading-[1.02] tracking-[-0.02em] text-ink">
+            Engineered around how you actually use the space.
+          </h2>
+        </div>
+        <p class="text-sm text-muted max-w-md">
+          Switch between our five specialties below—or scroll the full building dossier to inspect every division.
+        </p>
+      </div>
+
+      <!-- Numbered Horizontal Tab Rail -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border-b border-rule" role="tablist">
+        {HOME_DIVISIONS.map((div, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-sector-tab={idx}
+            class:list={[
+              'relative px-4 py-4 text-left border-r last:border-r-0 border-rule transition-colors cursor-pointer',
+              idx === 0 ? 'bg-steel text-paper hover:bg-steel' : 'bg-paper/70 text-ink hover:bg-paper',
+            ]}
+          >
+            <div class="font-mono text-[10px] uppercase tracking-[0.1em] opacity-65">{div.code}</div>
+            <div class="text-xs sm:text-sm font-semibold mt-1 leading-snug">{div.title}</div>
+            <span
+              data-tab-indicator
+              class:list={[
+                'absolute bottom-0 left-0 right-0 h-[2px] bg-barn transition-transform duration-300 origin-left',
+                idx === 0 ? 'scale-x-100' : 'scale-x-0',
+              ]}
+            ></span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Active Sector Stage Panel -->
+      <div class="bg-paper border-x border-b border-rule">
+        {HOME_DIVISIONS.map((div, idx) => (
+          <div
+            role="tabpanel"
+            data-sector-panel={idx}
+            class:list={[
+              'grid grid-cols-1 lg:grid-cols-12 items-stretch',
+              idx === 0 ? '' : 'hidden',
+            ]}
+          >
+            <div class="lg:col-span-7 relative overflow-hidden min-h-[280px] sm:min-h-[380px] bg-steel border-b lg:border-b-0 lg:border-r border-rule">
+              <img
+                src={div.image}
+                alt={div.alt}
+                width="980"
+                height="600"
+                class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                loading={idx === 0 ? 'eager' : 'lazy'}
+              />
+              <div class="absolute top-4 left-4 bg-steel/90 text-paper px-3 py-1 font-mono text-[10px] uppercase tracking-[0.1em] border border-rule-dark">
+                {div.specTag}
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-8">
+              <div class="space-y-5">
+                <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.09em] text-muted">
+                  <span>DIVISION {div.index}</span>
+                  <span class="text-barn">{div.code}</span>
+                </div>
+                <h3 class="font-serif text-3xl sm:text-4xl leading-[1.05] text-ink">{div.title}</h3>
+                <p class="text-sm sm:text-base text-muted leading-relaxed">{div.description}</p>
+
+                <ul class="pt-2 border-t border-rule grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {div.bullets.map((b) => (
+                    <li class="flex items-center gap-2.5 text-sm text-ink">
+                      <span class="w-1.5 h-1.5 bg-barn shrink-0"></span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="pt-5 border-t border-rule flex items-center justify-between gap-4">
+                <a href={div.href} class="btn-architect btn-dark">
+                  <span>{div.ctaLabel}</span>
+                  <span class="btn-arrow">→</span>
+                </a>
+                <a href="/contact/" class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted hover:text-barn transition-colors">
+                  Get Estimate +
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL 5 COMPLETE EDITORIAL CHAPTERS (100% Verbatim Homepage Content & Imagery) -->
+  <section class="bg-paper">
+    <div class="chassis divide-y divide-rule">
+      {HOME_DIVISIONS.map((div, idx) => {
+        const isEven = idx % 2 === 1;
+        return (
+          <article class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <!-- Image Plate -->
+            <div
+              class:list={[
+                'lg:col-span-6 relative overflow-hidden min-h-[320px] sm:min-h-[430px] bg-steel border-b lg:border-b-0 border-rule',
+                isEven ? 'lg:order-2 lg:border-l' : 'lg:order-1 lg:border-r',
+              ]}
+              data-reveal-img
+            >
+              <img
+                src={div.image}
+                alt={div.alt}
+                width="980"
+                height="600"
+                loading="lazy"
+                class="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.04]"
+              />
+              <div class="absolute top-4 left-4 px-2.5 py-1 bg-steel/85 border border-paper/15 font-mono text-[10px] uppercase tracking-[0.1em] text-paper">
+                FIG. {div.index} · {div.code}
+              </div>
+            </div>
+
+            <!-- Copy Column -->
+            <div
+              class:list={[
+                'lg:col-span-6 p-8 sm:p-12 lg:p-16 flex flex-col justify-between gap-8',
+                isEven ? 'lg:order-1 bg-chalk/35' : 'lg:order-2 bg-paper',
+              ]}
+            >
+              <div class="space-y-5" data-reveal>
+                <div class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+                  <span>({div.index})</span>
+                  <span class="h-px w-10 bg-rule inline-block" data-rule></span>
+                  <span class="text-muted">{div.specTag}</span>
+                </div>
+
+                <h2 class="font-serif text-4xl sm:text-5xl leading-[1.02] tracking-[-0.02em] text-ink">
+                  {div.title}
+                </h2>
+
+                <p class="text-base text-muted leading-relaxed max-w-xl">
+                  {div.description}
+                </p>
+
+                <!-- Verbatim Bullet List (exact from live site) -->
+                {idx < 3 && (
+                  <div class="pt-3">
+                    <div class="font-mono text-[10px] uppercase tracking-[0.1em] text-muted mb-3">
+                      APPLICATIONS &amp; CONFIGURATIONS
+                    </div>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-6 border-t border-rule pt-4">
+                      {div.bullets.map((bullet, bIdx) => (
+                        <li class="flex items-center gap-2.5 text-sm font-medium text-ink">
+                          <span class="font-mono text-[10px] text-barn">
+                            {String(bIdx + 1).padStart(2, '0')}
+                          </span>
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              <div class="pt-6 border-t border-rule flex flex-wrap items-center justify-between gap-4" data-reveal data-delay="90">
+                <a href={div.href} class="btn-architect btn-dark">
+                  <span>{div.ctaLabel}</span>
+                  <span class="btn-arrow">→</span>
+                </a>
+                <a
+                  href="/contact/"
+                  class="font-mono text-[11px] uppercase tracking-[0.09em] text-muted hover:text-barn transition-colors"
+                >
+                  Request A Quote +
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- INTERACTIVE ARCHITECTURAL FOOTPRINT PLANNER -->
+  <FootprintVisualizer index="06" />
+
+  <!-- VERBATIM HOMEPAGE TESTIMONIAL (Ed from Swanton, Ohio) -->
+  <TestimonialPlate
+    quote={TESTIMONIALS.ed.quote}
+    author={TESTIMONIALS.ed.author}
+    role={TESTIMONIALS.ed.role}
+    tag={TESTIMONIALS.ed.tag}
+    dark={true}
+  />
+
+  <!-- CLOSING CTA WITH REAL TEAM PHOTO -->
+  <ClosingCTA />
+
+  <script is:inline>
+    (function () {
+      function initSectorSwitcher() {
+        document.querySelectorAll('[data-sector-switcher]').forEach((root) => {
+          if (root.dataset.bound) return;
+          root.dataset.bound = '1';
+
+          const tabs = Array.from(root.querySelectorAll('[data-sector-tab]'));
+          const panels = Array.from(root.querySelectorAll('[data-sector-panel]'));
+
+          tabs.forEach((tab, idx) => {
+            tab.addEventListener('click', () => {
+              tabs.forEach((t, i) => {
+                const active = i === idx;
+                t.setAttribute('aria-selected', String(active));
+                t.classList.toggle('bg-steel', active);
+                t.classList.toggle('text-paper', active);
+                t.classList.toggle('hover:bg-steel', active);
+                t.classList.toggle('bg-paper/70', !active);
+                t.classList.toggle('text-ink', !active);
+                t.classList.toggle('hover:bg-paper', !active);
+                const ind = t.querySelector('[data-tab-indicator]');
+                ind?.classList.toggle('scale-x-100', active);
+                ind?.classList.toggle('scale-x-0', !active);
+              });
+              panels.forEach((p, i) => {
+                p.classList.toggle('hidden', i !== idx);
+              });
+            });
+          });
+        });
+      }
+
+      document.addEventListener('astro:page-load', initSectorSwitcher);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSectorSwitcher);
+      } else {
+        initSectorSwitcher();
+      }
+    })();
+  </script>
+</Layout>

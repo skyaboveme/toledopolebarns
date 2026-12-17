@@ -1,0 +1,68 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  heading?: string;
+  subheading?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  image?: string;
+  index?: string;
+}
+
+const {
+  heading = 'We’re creating affordable, attractive and durable pole barn structures.',
+  subheading = 'From initial floor plans and material packages to finished concrete slabs and turnkey builds across the Greater Toledo Area.',
+  ctaLabel = 'Request A Quote',
+  ctaHref = '/contact/',
+  image = SITE.ctaTeamPhoto,
+  index = 'NEXT STEP',
+} = Astro.props;
+---
+
+<section class="border-t border-rule bg-chalk">
+  <div class="chassis grid grid-cols-1 lg:grid-cols-12">
+    <!-- Left Team / Project Documentary Photo -->
+    <div class="lg:col-span-6 relative border-b lg:border-b-0 lg:border-r border-rule overflow-hidden min-h-[320px] lg:min-h-[440px]" data-reveal-img>
+      <img
+        src={image}
+        alt="Toledo Pole Barns team"
+        width="1200"
+        height="800"
+        class="w-full h-full object-cover object-center"
+        loading="lazy"
+      />
+      <div class="absolute bottom-4 left-4 bg-steel/90 text-paper px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] border border-rule-dark">
+        TOLEDO POLE BARNS · GREATER TOLEDO, OH
+      </div>
+    </div>
+
+    <!-- Right Architectural Callout -->
+    <div class="lg:col-span-6 p-8 sm:p-12 lg:p-16 flex flex-col justify-between bg-drafting-grid">
+      <div class="space-y-6" data-reveal>
+        <div class="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+          <span class="w-2 h-2 bg-barn"></span>
+          <span>{index}</span>
+        </div>
+
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.02] tracking-[-0.02em] text-ink">
+          {heading}
+        </h2>
+
+        <p class="text-base text-muted leading-relaxed max-w-xl">
+          {subheading}
+        </p>
+      </div>
+
+      <div class="pt-10 mt-10 border-t border-rule flex flex-wrap items-center gap-4" data-reveal data-delay="120">
+        <a href={ctaHref} class="btn-architect btn-primary">
+          <span>{ctaLabel}</span>
+          <span class="btn-arrow">→</span>
+        </a>
+        <a href={SITE.phoneHref} class="btn-architect btn-outline-dark">
+          <span>Call {SITE.phone}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,174 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import TestimonialPlate from '../components/TestimonialPlate.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { OWNER, TEAM, TESTIMONIALS, SITE } from '../data/site';
+---
+
+<Layout
+  title="About Us | Toledo Pole Barns"
+  description="Discover how Toledo Pole Barns was founded and meet our talented team, including owner Amos Schwartz and our Toledo operations crew."
+  currentPath="/about/"
+>
+  <PageHero
+    index="01"
+    eyebrow="OUR STORY & TEAM"
+    title="About Us"
+    subtitle="Dependable team dedicated to making your pole barn dreams a reality."
+    image={SITE.ctaTeamPhoto}
+    imageAlt="Toledo Pole Barns team"
+    ctaLabel="Request A Quote"
+    ctaHref="/contact/"
+    specLines={[
+      { label: 'HEADQUARTERS', value: 'Toledo, Ohio 43617' },
+      { label: 'FOUNDER', value: 'Amos Schwartz' },
+      { label: 'EXPERIENCE', value: 'Building since age 14' },
+      { label: 'ACCREDITATION', value: 'BBB Accredited' },
+    ]}
+  />
+
+  <!-- Mission & Vision Split Chapter (Farm Minerals / CLOU ruled ledger) -->
+  <section class="border-b border-rule bg-paper">
+    <div class="chassis grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-rule">
+      <div class="p-8 sm:p-12 lg:p-16 space-y-5" data-reveal>
+        <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">(01.1) OUR MISSION</div>
+        <h2 class="font-serif text-4xl sm:text-5xl leading-[1.04] tracking-[-0.02em] text-ink">
+          Our Mission
+        </h2>
+        <div class="h-px w-16 bg-rule" data-rule></div>
+        <p class="text-lg sm:text-xl text-ink/85 leading-relaxed font-normal">
+          To bring the Best customer experience by turning their dream into custom unique spaces they love.
+        </p>
+      </div>
+
+      <div class="p-8 sm:p-12 lg:p-16 space-y-5 bg-chalk/45" data-reveal data-delay="100">
+        <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">(01.2) OUR VISION</div>
+        <h2 class="font-serif text-4xl sm:text-5xl leading-[1.04] tracking-[-0.02em] text-ink">
+          Our Vision
+        </h2>
+        <div class="h-px w-16 bg-rule" data-rule></div>
+        <p class="text-lg sm:text-xl text-ink/85 leading-relaxed font-normal">
+          To be a part of Gods Kingdom by building relationships and adding value to everyone we encounter.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Owner Spotlight: Amos Schwartz -->
+  <section class="border-b border-rule bg-paper">
+    <div class="chassis grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div class="lg:col-span-5 relative border-b lg:border-b-0 lg:border-r border-rule bg-steel overflow-hidden min-h-[380px]" data-reveal-img>
+        <img
+          src={OWNER.image}
+          alt="Amos Schwartz, Owner"
+          class="w-full h-full object-cover object-top"
+        />
+        <div class="absolute bottom-4 left-4 bg-steel/90 text-paper px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] border border-rule-dark">
+          FOUNDER · AMOS SCHWARTZ
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 p-8 sm:p-12 lg:p-16 flex flex-col justify-between gap-8">
+        <div class="space-y-6" data-reveal>
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-rule">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">(02) LEADERSHIP</div>
+              <h2 class="font-serif text-4xl sm:text-5xl leading-[1.02] text-ink mt-1">
+                Amos Schwartz, Owner
+              </h2>
+            </div>
+            <a
+              href={`mailto:${OWNER.email}`}
+              class="font-mono text-xs uppercase tracking-[0.06em] px-3.5 py-2 border border-rule bg-chalk hover:border-barn hover:text-barn transition-colors"
+            >
+              {OWNER.email}
+            </a>
+          </div>
+
+          <div class="space-y-4 text-base sm:text-lg text-muted leading-relaxed">
+            {OWNER.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-rule grid grid-cols-3 gap-4 font-mono">
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.08em] text-muted">Craft Origin</div>
+            <div class="text-sm text-ink mt-0.5">Amish Community</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.08em] text-muted">Started Building</div>
+            <div class="text-sm text-ink mt-0.5">Age 14</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.08em] text-muted">Track Record</div>
+            <div class="text-sm text-ink mt-0.5">Hundreds Built</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zero-Gutter Editorial Team Roster (Andercore 4-up Photo Rail) -->
+  <section class="border-b border-rule bg-chalk/40">
+    <div class="chassis">
+      <div class="px-6 lg:px-10 py-12 lg:py-16 border-b border-rule flex flex-col md:flex-row md:items-end justify-between gap-4" data-reveal>
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">(03) OPERATIONS &amp; FIELD LEADERSHIP</div>
+          <h2 class="font-serif text-4xl sm:text-5xl leading-[1.02] text-ink mt-2">
+            The people behind every build.
+          </h2>
+        </div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+          DIRECT EMAIL · NO CALL CENTERS
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-rule">
+        {TEAM.map((member, idx) => (
+          <article class="group bg-paper flex flex-col justify-between" data-reveal data-delay={idx * 80}>
+            <div class="relative aspect-[4/5] overflow-hidden bg-steel border-b border-rule">
+              <img
+                src={member.image}
+                alt={member.name}
+                loading="lazy"
+                class="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+              />
+              <div class="absolute top-3 left-3 bg-steel/85 text-paper px-2 py-0.5 font-mono text-[10px] tracking-[0.1em] border border-paper/15">
+                {member.index}
+              </div>
+            </div>
+            <div class="p-6 space-y-2">
+              <div class="font-mono text-[10px] uppercase tracking-[0.1em] text-barn">
+                {member.role}
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl leading-tight text-ink">
+                {member.name}
+              </h3>
+              <a
+                href={`mailto:${member.email}`}
+                class="inline-flex items-center gap-1.5 pt-2 font-mono text-xs text-muted hover:text-barn transition-colors break-all"
+              >
+                <span>{member.email}</span>
+                <span>→</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Verbatim Testimonial: Steve Hurst -->
+  <TestimonialPlate
+    quote={TESTIMONIALS.steve.quote}
+    author={TESTIMONIALS.steve.author}
+    role={TESTIMONIALS.steve.role}
+    tag={TESTIMONIALS.steve.tag}
+    dark={true}
+  />
+
+  <ClosingCTA />
+</Layout>

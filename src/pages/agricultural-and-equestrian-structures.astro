@@ -1,0 +1,119 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import ProjectGallery from '../components/ProjectGallery.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { GALLERIES } from '../data/site';
+---
+
+<Layout
+  title="Agricultural and Equestrian Structures - Toledo Pole Barns"
+  description="Quality Custom Buildings for your Farming and Equestrian needs"
+  currentPath="/agricultural-and-equestrian-structures/"
+>
+  <PageHero
+    index="03"
+    eyebrow="FARMING & EQUINE FACILITIES"
+    title="Agricultural and Equestrian Structures"
+    subtitle="Quality Custom Buildings for your Farming and Equestrian needs. We take pride in constructing durable and versatile pole barns tailored specifically for the agricultural and equestrian communities."
+    image="/images/agricultural/commercial-structures-hero.jpg"
+    imageAlt="Commercial Pole Barn Steel Structures"
+    ctaLabel="Request A Quote"
+    ctaHref="/contact/?type=Ag+%26+Equestrian"
+    specLines={[
+      { label: 'INTERIOR SPAN', value: 'Column-Free Clear Span' },
+      { label: 'EQUINE DETAILS', value: 'Stalls, Arenas & Ventilation' },
+      { label: 'STEEL OPTION', value: 'C-Channel Structural Steel' },
+      { label: 'PORTFOLIO', value: `${GALLERIES.agricultural.length} Field Plates` },
+    ]}
+  />
+
+  <!-- Agricultural & Equestrian Two-Column Architectural Split -->
+  <section class="border-b border-rule bg-paper">
+    <div class="chassis grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-rule">
+      <!-- Agricultural Buildings -->
+      <article class="p-8 sm:p-12 lg:p-16 space-y-6" data-reveal>
+        <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+          (01.1) FARMING OPERATIONS
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl leading-[1.02] text-ink">
+          Agricultural Buildings
+        </h2>
+        <div class="h-px w-16 bg-rule" data-rule></div>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">
+          Our agricultural structures are designed to enhance your farming operations, offering ample space for equipment storage, hay, and livestock. With a focus on practicality and efficiency, our pole barns provide a weather-resistant shelter for your valuable assets, ensuring they are protected from the elements year-round. Our wood post framing and steel structure feature clear span framing, allowing for column-free interiors that maximize space.
+        </p>
+        <ul class="pt-4 border-t border-rule grid grid-cols-2 gap-3 font-mono text-xs text-ink">
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-barn"></span> Equipment Storage</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-barn"></span> Hay Storage</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-barn"></span> Livestock Shelter</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-barn"></span> Clear-Span Framing</li>
+        </ul>
+      </article>
+
+      <!-- Equestrian Buildings -->
+      <article class="p-8 sm:p-12 lg:p-16 space-y-6 bg-chalk/40" data-reveal data-delay="90">
+        <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+          (01.2) STABLES &amp; RIDING ARENAS
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl leading-[1.02] text-ink">
+          Equestrian Buildings
+        </h2>
+        <div class="h-px w-16 bg-rule" data-rule></div>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">
+          For the equestrian enthusiasts, our dedicated equestrian structures are crafted with the comfort and well-being of your horses in mind. From spacious stables to riding arenas, we create environments that prioritize safety and functionality. Our attention to detail extends to every aspect, from proper ventilation to secure storage for feed and equipment.
+        </p>
+        <p class="text-base text-muted leading-relaxed">
+          At Toledo Pole Barns, we understand that every farm and equestrian facility is unique. That’s why we offer customizable options to meet your specific requirements. Whether you’re looking for a barn with multiple stalls, a riding arena with the latest footing technology, or a combination of both, we have the expertise to bring your vision to life.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- C-Channel Steel Feature Chapter (With real C-channel steel photo) -->
+  <section class="border-b border-rule bg-steel text-paper">
+    <div class="chassis-dark grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div class="lg:col-span-6 relative overflow-hidden min-h-[340px] border-b lg:border-b-0 lg:border-r border-rule-dark" data-reveal-img>
+        <img
+          src="/images/agricultural/commercial-c-channel-steel2-1.jpg"
+          alt="commercial c-channel steel"
+          class="w-full h-full object-cover"
+          loading="lazy"
+        />
+        <div class="absolute top-4 left-4 bg-steel/90 px-3 py-1 border border-rule-dark font-mono text-[10px] uppercase tracking-[0.1em]">
+          MATERIAL SPEC · C-CHANNEL STEEL
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 p-8 sm:p-12 lg:p-16 space-y-5" data-reveal>
+        <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+          (02) STRUCTURAL STEEL OPTION
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl leading-[1.02] text-paper">
+          C-channel Steel
+        </h2>
+        <p class="text-base text-paper/80 leading-relaxed">
+          Consider the robust and cost-effective option of C-channel steel buildings for your construction needs. C-channel steel, known for its strength and versatility, is an excellent choice for durable and long-lasting structures.
+        </p>
+        <p class="text-base text-paper/75 leading-relaxed">
+          At Toledo Pole Barns, we leverage the benefits of C-channel steel to create buildings that can withstand the test of time while providing a cost-efficient solution. These steel structures offer exceptional durability, making them ideal for agricultural and equestrian applications. With the ability to resist harsh weather conditions and provide ample support for various configurations, C-channel steel buildings from Toledo Pole Barns ensure a solid foundation for your agricultural and equestrian endeavors.
+        </p>
+        <p class="text-base text-paper/90 font-medium leading-relaxed">
+          Choose the reliability of C-channel steel for structures that marry strength and affordability, backed by our commitment to quality craftsmanship.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Agricultural & Equestrian Portfolio Gallery -->
+  <ProjectGallery
+    id="ag-gallery"
+    index="03"
+    heading="Toledo Pole Barn Agricultural & Equestrian Projects"
+    intro="Explore our portfolio to witness the quality and craftsmanship that sets us apart. From concept to completion, we are dedicated to delivering structures that not only meet but exceed your expectations. Choose Toledo Pole Barns for agricultural and equestrian solutions that stand the test of time."
+    items={GALLERIES.agricultural}
+    initialVisible={12}
+  />
+
+  <ClosingCTA />
+</Layout>

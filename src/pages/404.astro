@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page Not Found | Toledo Pole Barns" currentPath="/404/">
+  <section class="bg-drafting-grid border-b border-rule">
+    <div class="chassis px-6 lg:px-10 py-28 lg:py-36">
+      <div class="max-w-2xl space-y-6">
+        <div class="font-mono text-xs uppercase tracking-[0.1em] text-barn">ERROR 404 · SHEET NOT FOUND</div>
+        <h1 class="font-serif text-5xl sm:text-6xl leading-[0.98] text-ink">
+          This blueprint page doesn’t exist.
+        </h1>
+        <p class="text-base text-muted leading-relaxed">
+          Head back to our homepage or browse our residential, commercial, agricultural, material package, and concrete divisions.
+        </p>
+        <div class="pt-3 flex flex-wrap gap-3">
+          <a href="/" class="btn-architect btn-primary">
+            <span>Return Home</span>
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href="/contact/" class="btn-architect btn-outline-dark">
+            <span>Contact Us</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

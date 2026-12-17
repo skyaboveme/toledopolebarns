@@ -1,0 +1,405 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TestimonialPlate from '../components/TestimonialPlate.astro';
+import { SITE, TESTIMONIALS } from '../data/site';
+---
+
+<Layout
+  title="Contact Us | Toledo Pole Barns"
+  description="Have questions or want to learn more about our pole barn structures? Please contact us via email, phone, or the contact form, and our team will be in touch."
+  currentPath="/contact/"
+>
+  <!-- Editorial Contact Header -->
+  <section class="border-b border-rule bg-paper">
+    <div class="chassis grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div class="lg:col-span-7 p-8 sm:p-12 lg:p-16 border-b lg:border-b-0 lg:border-r border-rule flex flex-col justify-between gap-10">
+        <div class="space-y-5">
+          <div class="hero-enter hero-delay-1 inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+            <span>(05) DIRECT DESK</span>
+            <span class="text-rule">/</span>
+            <span class="text-muted">TOLEDO, OHIO</span>
+          </div>
+          <h1 class="hero-enter hero-delay-2 font-serif text-[clamp(3rem,6vw,5.25rem)] leading-[0.96] tracking-[-0.025em] text-ink">
+            Contact Us
+          </h1>
+          <p class="hero-enter hero-delay-3 text-base sm:text-lg text-muted max-w-xl leading-relaxed">
+            If you have any questions or comments, please contact us via email or phone, or send us a message using the contact form.
+          </p>
+        </div>
+
+        <!-- Verbatim Direct Contact Ledger -->
+        <div class="hero-enter hero-delay-4 divide-y divide-rule border-y border-rule">
+          <a href={SITE.emailHref} class="group py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 hover:bg-chalk/50 transition-colors px-2 -mx-2">
+            <span class="font-mono text-[11px] uppercase tracking-[0.09em] text-muted">Email</span>
+            <span class="text-base sm:text-lg font-medium text-ink group-hover:text-barn transition-colors">
+              {SITE.email}
+            </span>
+          </a>
+          <a href={SITE.phoneHref} class="group py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 hover:bg-chalk/50 transition-colors px-2 -mx-2">
+            <span class="font-mono text-[11px] uppercase tracking-[0.09em] text-muted">Phone</span>
+            <span class="text-base sm:text-lg font-medium text-ink group-hover:text-barn transition-colors">
+              {SITE.phone}
+            </span>
+          </a>
+          <a
+            href={SITE.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 hover:bg-chalk/50 transition-colors px-2 -mx-2"
+          >
+            <span class="font-mono text-[11px] uppercase tracking-[0.09em] text-muted">Address</span>
+            <span class="text-base font-medium text-ink group-hover:text-barn transition-colors sm:text-right">
+              {SITE.fullAddress} ↗
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Real Toledo Pole Barns Office Photography -->
+      <div class="lg:col-span-5 relative bg-steel overflow-hidden min-h-[320px]" data-reveal-img>
+        <img
+          src="/images/contact/TPB-Office-img.webp"
+          alt="Toledo Pole Barns Toledo Office"
+          class="w-full h-full object-cover object-center"
+        />
+        <div class="absolute bottom-4 left-4 right-4 bg-steel/90 backdrop-blur-sm border border-rule-dark p-4 flex items-center justify-between gap-3">
+          <div class="font-mono text-[10px] uppercase tracking-[0.09em] text-paper">
+            <div>6545 CENTRAL AVE., SUITE 107</div>
+            <div class="text-paper/60 mt-0.5">TOLEDO, OHIO 43617</div>
+          </div>
+          <a
+            href={SITE.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-[10px] uppercase tracking-[0.09em] text-barn hover:text-paper shrink-0"
+          >
+            Directions ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Request a Consultation Interactive Form + Live Buildertrend Portal Toggle -->
+  <section class="border-b border-rule bg-drafting-grid" data-contact-page>
+    <div class="chassis px-6 lg:px-10 py-16 lg:py-22">
+      <div class="max-w-4xl mx-auto bg-paper border border-rule reticle-frame">
+        <!-- Header & Mode Switcher -->
+        <div class="p-6 sm:p-10 border-b border-rule flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div class="space-y-2">
+            <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+              PROJECT INQUIRY &amp; QUOTE DESK
+            </div>
+            <h2 class="font-serif text-4xl sm:text-5xl leading-[1.02] text-ink">
+              Request a consultation
+            </h2>
+          </div>
+
+          <div class="inline-flex border border-rule bg-chalk p-1 self-start">
+            <button
+              type="button"
+              data-form-mode="custom"
+              class="px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.07em] bg-steel text-paper cursor-pointer transition-colors"
+            >
+              Quick Estimate Form
+            </button>
+            <button
+              type="button"
+              data-form-mode="buildertrend"
+              class="px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.07em] text-muted hover:text-ink cursor-pointer transition-colors"
+            >
+              Buildertrend Portal
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode 1: Bespoke Pre-Filled Architectural Consultation Form -->
+        <div data-panel-custom class="p-6 sm:p-10">
+          <!-- Prefill Banner if arriving from Footprint Visualizer -->
+          <div
+            data-prefill-banner
+            class="hidden mb-6 p-4 border border-barn/40 bg-barn/5 flex flex-wrap items-center justify-between gap-3 font-mono text-xs"
+          >
+            <span class="text-ink">
+              <strong class="text-barn">FOOTPRINT LOADED:</strong> <span data-prefill-text></span>
+            </span>
+            <button type="button" data-clear-prefill class="text-muted hover:text-barn uppercase text-[10px] cursor-pointer">
+              Clear
+            </button>
+          </div>
+
+          <form data-quote-form class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="space-y-2">
+                <label for="c-first" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+                  First Name *
+                </label>
+                <input
+                  id="c-first"
+                  name="firstName"
+                  type="text"
+                  required
+                  placeholder="e.g. Jordan"
+                  class="w-full px-4 py-3 bg-chalk/40 border border-rule text-sm text-ink focus:outline-none focus:border-barn transition-colors"
+                />
+              </div>
+              <div class="space-y-2">
+                <label for="c-last" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+                  Last Name *
+                </label>
+                <input
+                  id="c-last"
+                  name="lastName"
+                  type="text"
+                  required
+                  placeholder="e.g. Smith"
+                  class="w-full px-4 py-3 bg-chalk/40 border border-rule text-sm text-ink focus:outline-none focus:border-barn transition-colors"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="space-y-2">
+                <label for="c-email" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+                  Email Address *
+                </label>
+                <input
+                  id="c-email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full px-4 py-3 bg-chalk/40 border border-rule text-sm text-ink focus:outline-none focus:border-barn transition-colors"
+                />
+              </div>
+              <div class="space-y-2">
+                <label for="c-phone" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+                  Phone Number *
+                </label>
+                <input
+                  id="c-phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  placeholder="(567) 555-0199"
+                  class="w-full px-4 py-3 bg-chalk/40 border border-rule text-sm text-ink focus:outline-none focus:border-barn transition-colors"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="space-y-2">
+                <label for="c-type" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+                  Project Type
+                </label>
+                <select
+                  id="c-type"
+                  name="projectType"
+                  class="w-full px-4 py-3 bg-chalk/40 border border-rule text-sm text-ink focus:outline-none focus:border-barn transition-colors"
+                >
+                  <option value="Residential">Residential Pole Barn / Garage / Man Cave</option>
+                  <option value="Commercial">Commercial / Industrial / Steel Frame</option>
+                  <option value="Ag & Equestrian">Agricultural &amp; Equestrian Structure</option>
+                  <option value="Material Package">Material Package (DIY / Builder Kit)</option>
+                  <option value="Concrete Services">Concrete Services (Slab / Driveway / Patio)</option>
+                  <option value="Financing Inquiry">Financing Options Inquiry</option>
+                </select>
+              </div>
+              <div class="space-y-2">
+                <label for="c-size" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+                  Estimated Dimensions / Location
+                </label>
+                <input
+                  id="c-size"
+                  name="dimensions"
+                  type="text"
+                  placeholder="e.g. 30x40x12 · Swanton, OH"
+                  class="w-full px-4 py-3 bg-chalk/40 border border-rule text-sm text-ink focus:outline-none focus:border-barn transition-colors"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label for="c-notes" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+                Project Details &amp; Questions
+              </label>
+              <textarea
+                id="c-notes"
+                name="notes"
+                rows="4"
+                placeholder="Tell us about your build timeline, overhead door count, concrete needs, or financing questions..."
+                class="w-full px-4 py-3 bg-chalk/40 border border-rule text-sm text-ink focus:outline-none focus:border-barn transition-colors"
+              ></textarea>
+            </div>
+
+            <!-- SMS Opt-in matching Privacy Policy Section 14 -->
+            <label class="flex items-start gap-3 text-xs text-muted leading-relaxed cursor-pointer">
+              <input type="checkbox" name="smsConsent" class="mt-1 accent-barn" />
+              <span>
+                I agree to receive SMS messages from Toledo Pole Barns regarding building proposals, appointment reminders, and project updates. Message frequency varies; message &amp; data rates may apply. Reply STOP to opt out or HELP for help. View our <a href="/privacy-policy/#sms-terms" class="underline text-ink hover:text-barn">Privacy Policy &amp; SMS Terms of Service</a>.
+              </span>
+            </label>
+
+            <div class="pt-4 border-t border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <button type="submit" class="btn-architect btn-primary cursor-pointer">
+                <span>Submit Consultation Request</span>
+                <span class="btn-arrow">→</span>
+              </button>
+              <span class="font-mono text-[11px] text-muted">
+                Or call directly: <a href={SITE.phoneHref} class="text-ink hover:text-barn">{SITE.phone}</a>
+              </span>
+            </div>
+          </form>
+
+          <!-- Confirmation State -->
+          <div data-form-success class="hidden p-8 border border-barn bg-chalk/60 space-y-4">
+            <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+              ● CONSULTATION BRIEF PREPARED
+            </div>
+            <h3 class="font-serif text-3xl text-ink">Thank you — your project summary is ready.</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Our Toledo estimating team responds promptly by phone and email. You can also send this brief directly to{' '}
+              <a href={SITE.emailHref} class="text-ink underline">{SITE.email}</a> or submit via our live Buildertrend portal tab above.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a data-mailto-link href={SITE.emailHref} class="btn-architect btn-dark">
+                <span>Open In Email Client</span>
+                <span class="btn-arrow">→</span>
+              </a>
+              <button type="button" data-reset-form class="btn-architect btn-outline-dark cursor-pointer">
+                <span>Send Another Inquiry</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 2: Original Live Buildertrend Form Embed -->
+        <div data-panel-buildertrend class="hidden p-6 sm:p-10 bg-chalk/30">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+            <span>OFFICIAL BUILDERTREND CLIENT PORTAL</span>
+            <a href={SITE.buildertrendUrl} target="_blank" rel="noopener noreferrer" class="text-barn hover:text-ink">
+              Open In New Window ↗
+            </a>
+          </div>
+          <div class="border border-rule bg-white">
+            <iframe
+              src={SITE.buildertrendUrl}
+              title="Toledo Pole Barns Buildertrend Contact Form"
+              class="w-full min-h-[640px] border-0"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verbatim Contact Page Testimonial: Tim Defiesta -->
+  <TestimonialPlate
+    quote={TESTIMONIALS.tim.quote}
+    author={TESTIMONIALS.tim.author}
+    role={TESTIMONIALS.tim.role}
+    tag={TESTIMONIALS.tim.tag}
+    dark={true}
+  />
+
+  <script is:inline>
+    (function () {
+      function initContactPage() {
+        const root = document.querySelector('[data-contact-page]');
+        if (!root || root.dataset.bound) return;
+        root.dataset.bound = '1';
+
+        const modeBtns = Array.from(root.querySelectorAll('[data-form-mode]'));
+        const customPanel = root.querySelector('[data-panel-custom]');
+        const btPanel = root.querySelector('[data-panel-buildertrend]');
+        const form = root.querySelector('[data-quote-form]');
+        const successBox = root.querySelector('[data-form-success]');
+        const mailtoLink = root.querySelector('[data-mailto-link]');
+        const resetBtn = root.querySelector('[data-reset-form]');
+        const prefillBanner = root.querySelector('[data-prefill-banner]');
+        const prefillText = root.querySelector('[data-prefill-text]');
+        const clearPrefillBtn = root.querySelector('[data-clear-prefill]');
+
+        // Mode switcher
+        modeBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const mode = btn.getAttribute('data-form-mode');
+            modeBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('bg-steel', active);
+              b.classList.toggle('text-paper', active);
+              b.classList.toggle('text-muted', !active);
+            });
+            customPanel?.classList.toggle('hidden', mode !== 'custom');
+            btPanel?.classList.toggle('hidden', mode !== 'buildertrend');
+          });
+        });
+
+        // Pre-fill from URL parameters (Footprint Visualizer or division pages)
+        const params = new URLSearchParams(window.location.search);
+        const typeParam = params.get('type');
+        const sizeParam = params.get('size');
+        const concreteParam = params.get('concrete');
+        const typeSelect = root.querySelector('#c-type');
+        const sizeInput = root.querySelector('#c-size');
+        const notesInput = root.querySelector('#c-notes');
+
+        if (typeParam && typeSelect) {
+          Array.from(typeSelect.options).forEach((opt) => {
+            if (opt.value.toLowerCase() === typeParam.toLowerCase()) {
+              typeSelect.value = opt.value;
+            }
+          });
+        }
+        if (sizeParam && sizeInput) {
+          const formatted = sizeParam.replaceAll('x', "' × ") + "'";
+          sizeInput.value = formatted;
+          if (prefillBanner && prefillText) {
+            prefillText.textContent = `${typeParam || 'Pole Barn'} · ${formatted}${concreteParam === 'yes' ? ' · With Concrete Slab' : ''}`;
+            prefillBanner.classList.remove('hidden');
+          }
+          if (notesInput && !notesInput.value) {
+            notesInput.value = `Interested in a ${formatted} ${typeParam || 'pole barn'} structure${concreteParam === 'yes' ? ' including poured concrete slab' : ''}.`;
+          }
+        }
+
+        clearPrefillBtn?.addEventListener('click', () => {
+          prefillBanner?.classList.add('hidden');
+          if (sizeInput) sizeInput.value = '';
+          if (notesInput) notesInput.value = '';
+        });
+
+        // Handle submit gracefully
+        form?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fd = new FormData(form);
+          const subject = encodeURIComponent(
+            `Quote Request: ${fd.get('projectType')} — ${fd.get('firstName')} ${fd.get('lastName')}`
+          );
+          const body = encodeURIComponent(
+            `Name: ${fd.get('firstName')} ${fd.get('lastName')}\nEmail: ${fd.get('email')}\nPhone: ${fd.get('phone')}\nProject Type: ${fd.get('projectType')}\nDimensions/Location: ${fd.get('dimensions')}\n\nDetails:\n${fd.get('notes')}`
+          );
+          if (mailtoLink) {
+            mailtoLink.setAttribute('href', `mailto:Contact@ESBtoledo.com?subject=${subject}&body=${body}`);
+          }
+          form.classList.add('hidden');
+          successBox?.classList.remove('hidden');
+        });
+
+        resetBtn?.addEventListener('click', () => {
+          form?.reset();
+          form?.classList.remove('hidden');
+          successBox?.classList.add('hidden');
+        });
+      }
+
+      document.addEventListener('astro:page-load', initContactPage);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initContactPage);
+      } else {
+        initContactPage();
+      }
+    })();
+  </script>
+</Layout>

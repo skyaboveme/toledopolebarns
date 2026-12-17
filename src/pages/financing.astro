@@ -1,0 +1,259 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { SITE } from '../data/site';
+---
+
+<Layout
+  title="Financing - Toledo Pole Barns"
+  description="Let's explore financing options for your pole barn project with Toledo Pole Barns."
+  currentPath="/financing/"
+>
+  <!-- Editorial Financing Split Header -->
+  <section class="border-b border-rule bg-paper">
+    <div class="chassis grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div class="lg:col-span-7 p-8 sm:p-12 lg:p-16 border-b lg:border-b-0 lg:border-r border-rule flex flex-col justify-between gap-10">
+        <div class="space-y-5">
+          <div class="hero-enter hero-delay-1 inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+            <span>(04) PROJECT FINANCING</span>
+            <span class="text-rule">/</span>
+            <span class="text-muted">FLEXIBLE PAYMENT OPTIONS</span>
+          </div>
+          <h1 class="hero-enter hero-delay-2 font-serif text-[clamp(3rem,6vw,5.25rem)] leading-[0.96] tracking-[-0.025em] text-ink">
+            Get Financing
+          </h1>
+          <h2 class="hero-enter hero-delay-3 font-serif text-2xl sm:text-3xl text-ink/85 leading-snug">
+            Let’s explore financing options for your project.
+          </h2>
+          <p class="hero-enter hero-delay-4 text-base sm:text-lg text-muted max-w-xl leading-relaxed">
+            If you have any questions, please contact us via email or phone, or send us a message.
+          </p>
+        </div>
+
+        <div class="hero-enter hero-delay-4 pt-6 border-t border-rule flex flex-wrap gap-4">
+          <a href="/contact/?type=Financing+Inquiry" class="btn-architect btn-primary">
+            <span>Discuss Financing Options</span>
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href={SITE.phoneHref} class="btn-architect btn-outline-dark">
+            <span>Call {SITE.phone}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Real Financing Page Image (about-Amos.jpg) -->
+      <div class="lg:col-span-5 relative bg-steel overflow-hidden min-h-[340px]" data-reveal-img>
+        <img
+          src="/images/financing/about-Amos.jpg"
+          alt="Toledo Pole Barns Financing Consultation"
+          class="w-full h-full object-cover object-top"
+        />
+        <div class="absolute bottom-4 left-4 bg-steel/90 text-paper px-3.5 py-2 border border-rule-dark font-mono text-[10px] uppercase tracking-[0.1em]">
+          DIRECT CONSULTATION · TRANSPARENT TERMS
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Payment Estimator (Silo + Lightship Drafting Grid) -->
+  <section class="border-b border-rule bg-drafting-grid" data-finance-calc>
+    <div class="chassis px-6 lg:px-10 py-16 lg:py-24">
+      <div class="max-w-5xl mx-auto border border-rule bg-paper reticle-frame overflow-hidden">
+        <div class="px-6 sm:px-10 py-8 border-b border-rule flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+              MONTHLY PAYMENT ESTIMATOR
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">
+              Estimate your monthly build investment.
+            </h2>
+          </div>
+          <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+            ILLUSTRATIVE ESTIMATE · SUBJECT TO CREDIT APPROVAL
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Controls -->
+          <div class="lg:col-span-7 p-6 sm:p-10 space-y-8 border-b lg:border-b-0 lg:border-r border-rule">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-xs">
+                <label for="fin-amount" class="uppercase tracking-[0.08em] text-muted">01 · Project Amount</label>
+                <span class="text-base font-medium text-ink" data-fin-amount-val>$45,000</span>
+              </div>
+              <input id="fin-amount" data-fin-amount type="range" min="10000" max="250000" step="2500" value="45000" class="arch-range" />
+              <div class="flex justify-between font-mono text-[10px] text-muted">
+                <span>$10,000</span>
+                <span>$75,000</span>
+                <span>$150,000</span>
+                <span>$250,000</span>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="uppercase tracking-[0.08em] text-muted">02 · Loan Term</span>
+                <span class="text-base font-medium text-ink" data-fin-term-val>12 Years</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                {[5, 7, 10, 12].map((yr) => (
+                  <button
+                    type="button"
+                    data-fin-term={yr}
+                    class:list={[
+                      'py-2.5 font-mono text-xs border cursor-pointer transition-colors',
+                      yr === 12
+                        ? 'bg-steel text-paper border-steel'
+                        : 'bg-chalk/40 text-ink border-rule hover:border-ink',
+                    ]}
+                  >
+                    {yr} YR
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-xs">
+                <label for="fin-apr" class="uppercase tracking-[0.08em] text-muted">03 · Estimated APR</label>
+                <span class="text-base font-medium text-ink" data-fin-apr-val>8.99%</span>
+              </div>
+              <input id="fin-apr" data-fin-apr type="range" min="5.99" max="15.99" step="0.5" value="8.99" class="arch-range" />
+              <div class="flex justify-between font-mono text-[10px] text-muted">
+                <span>5.99%</span>
+                <span>8.99%</span>
+                <span>12.49%</span>
+                <span>15.99%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output Panel -->
+          <div class="lg:col-span-5 bg-steel text-paper p-6 sm:p-10 flex flex-col justify-between gap-8">
+            <div class="space-y-6">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.1em] text-paper/50">
+                  Estimated Monthly Payment
+                </div>
+                <div class="font-serif text-5xl sm:text-6xl leading-none text-paper mt-2" data-fin-monthly>
+                  $512<span class="font-mono text-base text-barn">/mo</span>
+                </div>
+              </div>
+
+              <div class="divide-y divide-rule-dark border-y border-rule-dark font-mono text-xs">
+                <div class="py-3 flex items-center justify-between">
+                  <span class="text-paper/55">Principal Financed</span>
+                  <span data-fin-principal>$45,000</span>
+                </div>
+                <div class="py-3 flex items-center justify-between">
+                  <span class="text-paper/55">Term Length</span>
+                  <span data-fin-months>144 Months</span>
+                </div>
+                <div class="py-3 flex items-center justify-between">
+                  <span class="text-paper/55">Assumed Rate</span>
+                  <span data-fin-rate>8.99% APR</span>
+                </div>
+              </div>
+
+              <p class="text-xs text-paper/65 leading-relaxed">
+                Pre-qualification rates depend on credit profile and lender terms. Reach out to our Toledo office for our current Hearth financing partner link and personalized project estimate.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <a
+                href="/contact/?type=Financing+Inquiry"
+                data-fin-cta
+                class="btn-architect btn-primary w-full justify-center"
+              >
+                <span>Request Financing Details</span>
+                <span class="btn-arrow">→</span>
+              </a>
+              <a
+                href={SITE.emailHref}
+                class="block text-center font-mono text-[11px] text-paper/65 hover:text-paper transition-colors"
+              >
+                Email {SITE.email}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ClosingCTA />
+
+  <script is:inline>
+    (function () {
+      function initFinanceCalc() {
+        const root = document.querySelector('[data-finance-calc]');
+        if (!root || root.dataset.bound) return;
+        root.dataset.bound = '1';
+
+        const amountEl = root.querySelector('[data-fin-amount]');
+        const aprEl = root.querySelector('[data-fin-apr]');
+        const termBtns = Array.from(root.querySelectorAll('[data-fin-term]'));
+
+        const amountVal = root.querySelector('[data-fin-amount-val]');
+        const termVal = root.querySelector('[data-fin-term-val]');
+        const aprVal = root.querySelector('[data-fin-apr-val]');
+        const monthlyOut = root.querySelector('[data-fin-monthly]');
+        const principalOut = root.querySelector('[data-fin-principal]');
+        const monthsOut = root.querySelector('[data-fin-months]');
+        const rateOut = root.querySelector('[data-fin-rate]');
+
+        let state = { amount: 45000, years: 12, apr: 8.99 };
+
+        function calc() {
+          const r = state.apr / 100 / 12;
+          const n = state.years * 12;
+          const payment = (state.amount * (r * Math.pow(1 + r, n))) / (Math.pow(1 + r, n) - 1);
+
+          if (amountVal) amountVal.textContent = '$' + state.amount.toLocaleString();
+          if (termVal) termVal.textContent = `${state.years} Years`;
+          if (aprVal) aprVal.textContent = `${state.apr.toFixed(2)}%`;
+          if (monthlyOut) {
+            monthlyOut.innerHTML = `$${Math.round(payment).toLocaleString()}<span class="font-mono text-base text-barn">/mo</span>`;
+          }
+          if (principalOut) principalOut.textContent = '$' + state.amount.toLocaleString();
+          if (monthsOut) monthsOut.textContent = `${n} Months`;
+          if (rateOut) rateOut.textContent = `${state.apr.toFixed(2)}% APR`;
+        }
+
+        amountEl?.addEventListener('input', (e) => {
+          state.amount = Number(e.target.value);
+          calc();
+        });
+        aprEl?.addEventListener('input', (e) => {
+          state.apr = Number(e.target.value);
+          calc();
+        });
+        termBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.years = Number(btn.getAttribute('data-fin-term'));
+            termBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('bg-steel', active);
+              b.classList.toggle('text-paper', active);
+              b.classList.toggle('border-steel', active);
+              b.classList.toggle('bg-chalk/40', !active);
+              b.classList.toggle('text-ink', !active);
+              b.classList.toggle('border-rule', !active);
+            });
+            calc();
+          });
+        });
+
+        calc();
+      }
+
+      document.addEventListener('astro:page-load', initFinanceCalc);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initFinanceCalc);
+      } else {
+        initFinanceCalc();
+      }
+    })();
+  </script>
+</Layout>

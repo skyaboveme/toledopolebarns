@@ -1,0 +1,221 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const {
+  title,
+  description = 'We specialize in residential and commercial pole barn structures. View our past designs and learn more about our materials packages.',
+  currentPath = Astro.url.pathname,
+} = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: SITE.name,
+  url: 'https://toledopolebarns.com',
+  telephone: '+1-567-220-4408',
+  email: SITE.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '6545 Central Ave., Suite 107',
+    addressLocality: 'Toledo',
+    addressRegion: 'OH',
+    postalCode: '43617',
+    addressCountry: 'US',
+  },
+  sameAs: [SITE.facebookUrl],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={SITE.logoMark} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <ClientRouter />
+  </head>
+  <body class="min-h-screen flex flex-col bg-paper text-ink selection:bg-barn selection:text-paper">
+    <Header currentPath={currentPath} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      (function () {
+        let scrollHandler = null;
+
+        function initSiteMotion() {
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          // 1. IntersectionObserver for architectural reveals, image curtains, and line-draw rules
+          const targets = document.querySelectorAll('[data-reveal], [data-reveal-img], [data-rule]');
+          if (reduced || !('IntersectionObserver' in window)) {
+            targets.forEach((el) => el.classList.add('is-visible'));
+          } else {
+            const io = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const delay = el.getAttribute('data-delay');
+                    if (delay) {
+                      el.style.transitionDelay = delay + 'ms';
+                    }
+                    el.classList.add('is-visible');
+                    io.unobserve(el);
+                  }
+                });
+              },
+              { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+            );
+            targets.forEach((el) => {
+              if (!el.classList.contains('is-visible')) {
+                io.observe(el);
+              }
+            });
+          }
+
+          // 2. Scroll progress ruler & subtle GPU parallax on hero imagery
+          const ruler = document.getElementById('scroll-ruler');
+          const parallaxEls = document.querySelectorAll('[data-parallax]');
+          let ticking = false;
+
+          if (scrollHandler) {
+            window.removeEventListener('scroll', scrollHandler);
+          }
+
+          scrollHandler = () => {
+            if (!ticking) {
+              window.requestAnimationFrame(() => {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight =
+                  document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                if (ruler && docHeight > 0) {
+                  const pct = Math.min(1, Math.max(0, scrollTop / docHeight));
+                  ruler.style.transform = `scaleX(${pct})`;
+                }
+                if (!reduced && parallaxEls.length) {
+                  parallaxEls.forEach((el) => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.bottom > -100 && rect.top < window.innerHeight + 100) {
+                      const speed = parseFloat(el.getAttribute('data-parallax') || '0.12');
+                      const offset = Math.max(-50, Math.min(50, -rect.top * speed));
+                      el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.08)`;
+                    }
+                  });
+                }
+                ticking = false;
+              });
+              ticking = true;
+            }
+          };
+
+          window.addEventListener('scroll', scrollHandler, { passive: true });
+          scrollHandler();
+
+          // 3. Projects Architectural Dropdown Menu + Live Hover Plate Preview
+          const menuWrap = document.querySelector('[data-projects-menu]');
+          if (menuWrap && !menuWrap.dataset.bound) {
+            menuWrap.dataset.bound = '1';
+            const trigger = menuWrap.querySelector('[data-projects-trigger]');
+            const panel = menuWrap.querySelector('[data-projects-panel]');
+            const chevron = menuWrap.querySelector('[data-projects-chevron]');
+            const previewImg = menuWrap.querySelector('[data-preview-target]');
+            const previewCap = menuWrap.querySelector('[data-preview-caption]');
+            const previewBadge = menuWrap.querySelector('[data-preview-badge]');
+            let closeTimer = null;
+
+            const openMenu = () => {
+              clearTimeout(closeTimer);
+              panel?.classList.remove('invisible', 'opacity-0', 'translate-y-2', 'pointer-events-none');
+              panel?.classList.add('opacity-100', 'translate-y-0');
+              chevron?.classList.add('rotate-180');
+              trigger?.setAttribute('aria-expanded', 'true');
+            };
+
+            const closeMenu = () => {
+              panel?.classList.add('invisible', 'opacity-0', 'translate-y-2', 'pointer-events-none');
+              panel?.classList.remove('opacity-100', 'translate-y-0');
+              chevron?.classList.remove('rotate-180');
+              trigger?.setAttribute('aria-expanded', 'false');
+            };
+
+            menuWrap.addEventListener('mouseenter', openMenu);
+            menuWrap.addEventListener('mouseleave', () => {
+              closeTimer = setTimeout(closeMenu, 140);
+            });
+            trigger?.addEventListener('click', (e) => {
+              e.preventDefault();
+              const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+              isOpen ? closeMenu() : openMenu();
+            });
+            document.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape') closeMenu();
+            });
+
+            menuWrap.querySelectorAll('[data-preview-img]').forEach((link) => {
+              link.addEventListener('mouseenter', () => {
+                const src = link.getAttribute('data-preview-img');
+                const title = link.getAttribute('data-preview-title');
+                const count = link.getAttribute('data-preview-count');
+                if (previewImg && src) {
+                  previewImg.setAttribute('src', src);
+                  previewImg.setAttribute('alt', title || '');
+                }
+                if (previewCap && title) previewCap.textContent = title;
+                if (previewBadge && count) previewBadge.textContent = count;
+              });
+            });
+          }
+
+          // 4. Mobile Drawer Toggle
+          const mobileBtn = document.querySelector('[data-mobile-toggle]');
+          const mobileDrawer = document.querySelector('[data-mobile-drawer]');
+          if (mobileBtn && mobileDrawer && !mobileBtn.dataset.bound) {
+            mobileBtn.dataset.bound = '1';
+            const topBar = mobileBtn.querySelector('[data-bar-top]');
+            const botBar = mobileBtn.querySelector('[data-bar-bottom]');
+            mobileBtn.addEventListener('click', () => {
+              const hidden = mobileDrawer.classList.toggle('hidden');
+              mobileBtn.setAttribute('aria-expanded', String(!hidden));
+              if (!hidden) {
+                topBar?.classList.add('translate-y-[3.5px]', 'rotate-45');
+                botBar?.classList.add('-translate-y-[3.5px]', '-rotate-45');
+              } else {
+                topBar?.classList.remove('translate-y-[3.5px]', 'rotate-45');
+                botBar?.classList.remove('-translate-y-[3.5px]', '-rotate-45');
+              }
+            });
+          }
+        }
+
+        document.addEventListener('astro:page-load', initSiteMotion);
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initSiteMotion);
+        } else {
+          initSiteMotion();
+        }
+      })();
+    </script>
+  </body>
+</html>

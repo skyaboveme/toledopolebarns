@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import ProjectGallery from '../components/ProjectGallery.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { GALLERIES } from '../data/site';
+
+const residentialUses = [
+  { num: '01', name: 'Garages', note: 'Multi-bay detached vehicle & boat storage' },
+  { num: '02', name: 'Hobby rooms', note: 'Dedicated studio & collector spaces' },
+  { num: '03', name: 'Indoor basketball courts', note: 'Clear-span high-eave sports facilities' },
+  { num: '04', name: 'Man caves', note: 'Finished custom hangout & entertainment barns' },
+  { num: '05', name: 'Stockrooms', note: 'Organized dry storage & shelving bays' },
+  { num: '06', name: 'Workshop spaces', note: 'Woodworking, mechanical & equipment shops' },
+];
+---
+
+<Layout
+  title="Residential Structures | Toledo Pole Barns"
+  description="Discover our portfolio of residential structures, pole barns, and garages. Learn about each type and see designs."
+  currentPath="/residential-structures/"
+>
+  <PageHero
+    index="01"
+    eyebrow="RESIDENTIAL DESIGN"
+    title="Residential Structures"
+    subtitle="Are you considering adding a custom building or storage space to your property? Our pole barn structures are affordable, long-lasting, and stylish."
+    image="/images/residential/Residental-pole-imgs.webp"
+    imageAlt="Toledo Pole Barns Residential Structures"
+    ctaLabel="Request A Quote"
+    ctaHref="/contact/?type=Residential"
+    specLines={[
+      { label: 'STRUCTURAL TYPE', value: 'Post-Frame & Footings' },
+      { label: 'KEY STRENGTH', value: 'High Wind Resistance' },
+      { label: 'GALLERY ARCHIVE', value: `${GALLERIES.residential.length} Real Projects` },
+      { label: 'SERVICE AREA', value: 'Greater Toledo, OH' },
+    ]}
+  />
+
+  <!-- Pole Barns Editorial Anatomy & Uses -->
+  <section class="border-b border-rule bg-paper">
+    <div class="chassis grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div class="lg:col-span-7 p-8 sm:p-12 lg:p-16 border-b lg:border-b-0 lg:border-r border-rule space-y-6" data-reveal>
+        <div class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+          <span>(01) STRUCTURAL ENGINEERING</span>
+          <span class="h-px w-10 bg-rule inline-block" data-rule></span>
+          <span class="text-muted">POST-FRAME RELIABILITY</span>
+        </div>
+
+        <h2 class="font-serif text-4xl sm:text-5xl leading-[1.02] tracking-[-0.02em] text-ink">
+          Pole Barns
+        </h2>
+
+        <p class="text-base sm:text-lg text-muted leading-relaxed">
+          The pole barn structure has been used for hundreds of years as a reliable building process. Pole barns are buildings with poles planted in the ground — or attached to embedded concrete footings — and used to support walls, roofs, and floors.
+        </p>
+
+        <p class="text-base sm:text-lg text-muted leading-relaxed">
+          Pressure-treated posts or poles, or concrete footings, are lodged deep into the ground so they can sustain a lot of pressure and bear strength. That pressure is evenly distributed around the pole and the entire structure, resulting in a stable construct that’s <strong class="text-ink font-semibold">highly resistant to wind damage</strong>.
+        </p>
+
+        <div class="pt-4">
+          <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink mb-4">
+            Pole barn structures are often used as:
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-rule">
+            {residentialUses.map((use) => (
+              <div class="p-4 border-r border-b border-rule bg-chalk/35 hover:bg-chalk transition-colors">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-[10px] text-barn">{use.num}</span>
+                  <span class="text-sm font-semibold text-ink">{use.name}</span>
+                </div>
+                <p class="text-xs text-muted mt-1">{use.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Real Interior Feature Plate -->
+      <div class="lg:col-span-5 bg-chalk/40 p-6 sm:p-10 flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
+            <span>FEATURED INTERIOR</span>
+            <span class="text-barn">CLEAR-SPAN WOOD TRUSS</span>
+          </div>
+          <div class="border border-rule overflow-hidden bg-steel aspect-[4/3]" data-reveal-img>
+            <img
+              src="/images/residential/residential-pole-barn-interior.jpg"
+              alt="Residential Pole Barn interior"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <p class="text-sm text-muted leading-relaxed">
+            Our pole barn structures are affordable, long-lasting, and stylish—tailored to match your home’s architecture, roof lines, doors, and interior finish goals.
+          </p>
+        </div>
+
+        <div class="pt-5 border-t border-rule flex items-center justify-between">
+          <a href="#residential-gallery" class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink hover:text-barn transition-colors">
+            Browse All {GALLERIES.residential.length} Builds ↓
+          </a>
+          <a href="/contact/?type=Residential" class="font-mono text-[11px] uppercase tracking-[0.08em] text-barn hover:text-ink transition-colors">
+            Request Quote →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full 29-Photo Real Residential Project Archive -->
+  <ProjectGallery
+    id="residential-gallery"
+    index="02"
+    heading="Toledo Pole Barn Residential Projects"
+    intro="Completed garages, workshops, man caves, and custom residential pole barns across the Greater Toledo area."
+    items={GALLERIES.residential}
+    initialVisible={12}
+  />
+
+  <ClosingCTA />
+</Layout>
