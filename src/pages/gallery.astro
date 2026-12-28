@@ -1,0 +1,371 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { GALLERIES } from '../data/site';
+import { CANONICAL_ORIGIN } from '../data/seo';
+
+interface CategoryDef {
+  id: string;
+  label: string;
+  code: string;
+  items: { src: string; caption: string }[];
+}
+
+const CATEGORIES: CategoryDef[] = [
+  { id: 'poster', label: 'Poster Photos', code: 'POS', items: GALLERIES.featured },
+  { id: 'bests', label: 'Toledo Pole Barn Bests', code: 'BST', items: GALLERIES.bests },
+  { id: 'residential', label: 'Residential', code: 'RES', items: GALLERIES.residential },
+  { id: 'commercial', label: 'Commercial', code: 'COM', items: GALLERIES.commercial },
+  { id: 'agricultural', label: 'Agricultural & Equestrian', code: 'AGR', items: GALLERIES.agricultural },
+  { id: 'concrete', label: 'Concrete', code: 'CON', items: GALLERIES.concrete },
+  { id: 'materials', label: 'Material Packages', code: 'MAT', items: GALLERIES.materials },
+];
+
+// Build deduplicated master list tagging every photo with all categories it belongs to
+const photoMap = new Map<
+  string,
+  { src: string; caption: string; categories: string[]; primaryLabel: string; primaryCode: string }
+>();
+
+for (const cat of CATEGORIES) {
+  for (const item of cat.items) {
+    const existing = photoMap.get(item.src);
+    if (existing) {
+      if (!existing.categories.includes(cat.id)) {
+        existing.categories.push(cat.id);
+      }
+    } else {
+      photoMap.set(item.src, {
+        src: item.src,
+        caption: item.caption,
+        categories: [cat.id],
+        primaryLabel: cat.label,
+        primaryCode: cat.code,
+      });
+    }
+  }
+}
+
+const ALL_PHOTOS = Array.from(photoMap.values());
+---
+
+<Layout
+  title="Pole Barn Photo Gallery by Category | Toledo Pole Barns"
+  description="Browse Toledo Pole Barns' complete project gallery by category: Poster Photos, Toledo Pole Barn Bests, Residential, Commercial, Agricultural & Equestrian, Concrete, and Material Packages."
+  currentPath="/gallery/"
+  ogImage="/images/featured/tpb-dutch-rd-7.jpg"
+  ogImageAlt="Toledo Pole Barns completed post-frame and steel building portfolio gallery"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Photo Gallery', path: '/gallery/' },
+  ]}
+  extraSchemas={[
+    {
+      '@type': 'CollectionPage',
+      '@id': `${CANONICAL_ORIGIN}/gallery/#collection`,
+      url: `${CANONICAL_ORIGIN}/gallery/`,
+      name: 'Toledo Pole Barns Project Gallery',
+      description: 'Categorized photo archive of completed residential, commercial, agricultural, equestrian, material package, and concrete projects in Greater Toledo, Ohio.',
+    },
+  ]}
+>
+  <PageHero
+    index="00"
+    eyebrow="COMPLETE PORTFOLIO ARCHIVE"
+    title="Project Gallery by Category"
+    subtitle="Explore real completed builds across Greater Toledo and Northwest Ohio—filter by category and click any plate to inspect in full resolution."
+    image="/images/featured/tpb-dutch-rd-7.jpg"
+    imageAlt="Three-Bay Charcoal Event and Gathering Pole Barn with Cupola"
+    ctaLabel="Request A Quote"
+    ctaHref="/contact/"
+    specLines={[
+      { label: 'TOTAL ARCHIVE', value: `${ALL_PHOTOS.length} Unique Plates` },
+      { label: 'CATEGORIES', value: `${CATEGORIES.length} Curated Collections` },
+      { label: 'PHOTOGRAPHY', value: '100% Real Toledo Builds' },
+      { label: 'INSPECTION', value: 'Full-Screen Lightbox' },
+    ]}
+  />
+
+  <!-- Interactive Categorized Gallery Engine -->
+  <section class="bg-paper border-b border-rule" data-cat-gallery>
+    <!-- Sticky Category Filter Bar -->
+    <div class="sticky top-[80px] lg:top-[132px] z-30 bg-chalk/95 backdrop-blur-md border-b border-rule">
+      <div class="chassis px-4 sm:px-6 lg:px-10 py-4 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-barn">
+            FILTER BY CATEGORY
+          </div>
+          <div class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted" data-cat-counter>
+            SHOWING {ALL_PHOTOS.length} OF {ALL_PHOTOS.length} PLATES
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Gallery categories">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-cat-btn="all"
+            class="px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.07em] border transition-colors cursor-pointer bg-steel text-paper border-steel"
+          >
+            All Builds <span class="opacity-70 ml-1">({ALL_PHOTOS.length})</span>
+          </button>
+
+          {CATEGORIES.map((cat) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-cat-btn={cat.id}
+              class="px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.07em] border transition-colors cursor-pointer bg-paper text-ink border-rule hover:border-ink"
+            >
+              {cat.label} <span class="opacity-65 ml-1">({cat.items.length})</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Unfiltered Full-Brightness Architectural Plate Grid -->
+    <div class="chassis px-4 sm:px-6 lg:px-10 py-10 lg:py-14">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" data-cat-grid>
+        {ALL_PHOTOS.map((photo, idx) => {
+          const plateNum = String(idx + 1).padStart(2, '0');
+          return (
+            <button
+              type="button"
+              data-cat-card
+              data-cats={photo.categories.join(',')}
+              data-src={photo.src}
+              data-caption={photo.caption}
+              data-label={photo.primaryLabel}
+              class="group flex flex-col w-full overflow-hidden border border-rule bg-paper text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-barn"
+            >
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-chalk">
+                <img
+                  src={photo.src}
+                  alt={photo.caption}
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+                />
+                <div class="absolute top-3 left-3 px-2 py-0.5 bg-steel/85 border border-paper/20 font-mono text-[10px] uppercase tracking-[0.1em] text-paper">
+                  {photo.primaryCode}-{plateNum}
+                </div>
+              </div>
+
+              <div class="px-4 py-3 border-t border-rule bg-paper group-hover:bg-chalk/60 transition-colors flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="font-mono text-[10px] uppercase tracking-[0.08em] text-barn">
+                    {photo.primaryLabel}
+                  </div>
+                  <div class="text-xs sm:text-sm font-medium text-ink leading-snug truncate mt-0.5">
+                    {photo.caption}
+                  </div>
+                </div>
+                <span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.1em] text-muted group-hover:text-ink flex items-center gap-1 transition-transform duration-300 group-hover:translate-x-0.5">
+                  Inspect <span class="text-barn font-bold">+</span>
+                </span>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Full-Screen Keyboard Lightbox (Scoped to Active Category!) -->
+    <div
+      data-cat-lightbox
+      role="dialog"
+      aria-modal="true"
+      aria-label="Categorized gallery image viewer"
+      class="fixed inset-0 z-[100] hidden bg-steel/95 backdrop-blur-md text-paper flex-col justify-between p-4 sm:p-8"
+    >
+      <div class="flex items-center justify-between border-b border-rule-dark pb-4">
+        <div class="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.1em]">
+          <span class="text-barn" data-clb-counter>PLATE 01 / 01</span>
+          <span class="hidden sm:inline text-rule-dark">|</span>
+          <span class="hidden sm:inline text-paper/85" data-clb-caption></span>
+        </div>
+        <button
+          type="button"
+          data-clb-close
+          class="px-3 py-1.5 border border-rule-dark hover:border-paper font-mono text-[11px] uppercase tracking-[0.1em] cursor-pointer transition-colors"
+        >
+          Close [ESC]
+        </button>
+      </div>
+
+      <div class="relative flex-1 flex items-center justify-center my-4 min-h-0">
+        <button
+          type="button"
+          data-clb-prev
+          aria-label="Previous photo"
+          class="absolute left-0 sm:left-2 z-10 w-11 h-11 border border-rule-dark bg-steel/80 hover:bg-barn hover:border-barn flex items-center justify-center font-mono text-lg cursor-pointer transition-colors"
+        >
+          ←
+        </button>
+
+        <img
+          data-clb-img
+          src="/images/brand/logo-art.svg"
+          alt="Selected Toledo Pole Barns project photo"
+          width="1200"
+          height="900"
+          class="max-h-[75vh] max-w-[85vw] object-contain border border-rule-dark bg-steel transition-opacity duration-200"
+        />
+
+        <button
+          type="button"
+          data-clb-next
+          aria-label="Next photo"
+          class="absolute right-0 sm:right-2 z-10 w-11 h-11 border border-rule-dark bg-steel/80 hover:bg-barn hover:border-barn flex items-center justify-center font-mono text-lg cursor-pointer transition-colors"
+        >
+          →
+        </button>
+      </div>
+
+      <div class="border-t border-rule-dark pt-3 flex items-center justify-between font-mono text-[11px] text-paper/65">
+        <span class="sm:hidden truncate pr-4" data-clb-caption-mobile></span>
+        <span class="hidden sm:inline">USE ARROW KEYS ← → TO BROWSE ACTIVE CATEGORY</span>
+        <a href="/contact/" class="text-barn hover:text-paper uppercase tracking-[0.08em] shrink-0">
+          Request Similar Build →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ClosingCTA />
+
+  <script is:inline>
+    (function () {
+      function initCatGallery() {
+        const root = document.querySelector('[data-cat-gallery]');
+        if (!root || root.dataset.bound) return;
+        root.dataset.bound = '1';
+
+        const buttons = Array.from(root.querySelectorAll('[data-cat-btn]'));
+        const cards = Array.from(root.querySelectorAll('[data-cat-card]'));
+        const counter = root.querySelector('[data-cat-counter]');
+
+        const lightbox = root.querySelector('[data-cat-lightbox]');
+        const lbImg = root.querySelector('[data-clb-img]');
+        const lbCounter = root.querySelector('[data-clb-counter]');
+        const lbCaption = root.querySelector('[data-clb-caption]');
+        const lbCaptionMobile = root.querySelector('[data-clb-caption-mobile]');
+        const lbClose = root.querySelector('[data-clb-close]');
+        const lbPrev = root.querySelector('[data-clb-prev]');
+        const lbNext = root.querySelector('[data-clb-next]');
+
+        let visibleCards = cards.slice();
+        let currentIdx = 0;
+
+        function applyFilter(catId) {
+          buttons.forEach((btn) => {
+            const active = btn.getAttribute('data-cat-btn') === catId;
+            btn.setAttribute('aria-selected', String(active));
+            btn.classList.toggle('bg-steel', active);
+            btn.classList.toggle('text-paper', active);
+            btn.classList.toggle('border-steel', active);
+            btn.classList.toggle('bg-paper', !active);
+            btn.classList.toggle('text-ink', !active);
+            btn.classList.toggle('border-rule', !active);
+          });
+
+          visibleCards = [];
+          cards.forEach((card) => {
+            const cats = (card.getAttribute('data-cats') || '').split(',');
+            const match = catId === 'all' || cats.includes(catId);
+            card.classList.toggle('hidden', !match);
+            if (match) visibleCards.push(card);
+          });
+
+          if (counter) {
+            counter.textContent = `SHOWING ${visibleCards.length} OF ${cards.length} PLATES`;
+          }
+        }
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-cat-btn') || 'all';
+            applyFilter(id);
+            const url = new URL(window.location.href);
+            if (id === 'all') url.searchParams.delete('category');
+            else url.searchParams.set('category', id);
+            window.history.replaceState({}, '', url);
+          });
+        });
+
+        // Support deep-linked ?category=...
+        const initialCat = new URLSearchParams(window.location.search).get('category');
+        if (initialCat && buttons.some((b) => b.getAttribute('data-cat-btn') === initialCat)) {
+          applyFilter(initialCat);
+        }
+
+        function showInLightbox(idx) {
+          if (!visibleCards.length) return;
+          currentIdx = (idx + visibleCards.length) % visibleCards.length;
+          const card = visibleCards[currentIdx];
+          const src = card.getAttribute('data-src') || '';
+          const caption = card.getAttribute('data-caption') || '';
+          if (lbImg) {
+            lbImg.style.opacity = '0.3';
+            lbImg.setAttribute('src', src);
+            lbImg.setAttribute('alt', caption);
+            lbImg.onload = () => {
+              lbImg.style.opacity = '1';
+            };
+          }
+          const num = String(currentIdx + 1).padStart(2, '0');
+          const tot = String(visibleCards.length).padStart(2, '0');
+          if (lbCounter) lbCounter.textContent = `PLATE ${num} / ${tot}`;
+          if (lbCaption) lbCaption.textContent = caption;
+          if (lbCaptionMobile) lbCaptionMobile.textContent = caption;
+        }
+
+        function openLightbox(card) {
+          const idx = visibleCards.indexOf(card);
+          if (idx < 0 || !lightbox) return;
+          showInLightbox(idx);
+          lightbox.classList.remove('hidden');
+          lightbox.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+          if (!lightbox) return;
+          lightbox.classList.add('hidden');
+          lightbox.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+
+        cards.forEach((card) => {
+          card.addEventListener('click', () => openLightbox(card));
+        });
+
+        lbClose?.addEventListener('click', closeLightbox);
+        lbPrev?.addEventListener('click', () => showInLightbox(currentIdx - 1));
+        lbNext?.addEventListener('click', () => showInLightbox(currentIdx + 1));
+        lightbox?.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (!lightbox || lightbox.classList.contains('hidden')) return;
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') showInLightbox(currentIdx - 1);
+          if (e.key === 'ArrowRight') showInLightbox(currentIdx + 1);
+        });
+      }
+
+      document.addEventListener('astro:page-load', initCatGallery);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCatGallery);
+      } else {
+        initCatGallery();
+      }
+    })();
+  </script>
+</Layout>

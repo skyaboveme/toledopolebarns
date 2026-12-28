@@ -174,16 +174,27 @@ const isProjectActive = PROJECT_LINKS.some((l) => l.href === active);
                 </p>
               </div>
               <a
-                href="/contact/"
+                href="/gallery/"
                 class="mt-4 pt-3 border-t border-rule flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em] text-barn hover:text-ink transition-colors"
               >
-                <span>Request Site Estimate</span>
+                <span>Browse Full Gallery</span>
                 <span>→</span>
               </a>
             </div>
           </div>
         </div>
       </div>
+
+      <a
+        href="/gallery/"
+        class:list={[
+          'relative px-4 xl:px-5 h-full inline-flex items-center text-[15px] xl:text-base font-medium tracking-[0.01em] transition-colors',
+          active === '/gallery/' ? 'text-barn' : 'text-ink hover:text-barn',
+        ]}
+      >
+        Gallery
+        {active === '/gallery/' && <span class="absolute bottom-0 left-4 right-4 h-[2px] bg-barn"></span>}
+      </a>
 
       <a
         href="/financing/"
@@ -254,6 +265,10 @@ const isProjectActive = PROJECT_LINKS.some((l) => l.href === active);
             ))}
           </div>
         </div>
+        <a href="/gallery/" class="flex items-center justify-between py-3.5 text-base font-medium text-ink hover:text-barn">
+          <span>Photo Gallery</span>
+          <span class="font-mono text-xs text-muted">03</span>
+        </a>
         <a href="/financing/" class="flex items-center justify-between py-3.5 text-base font-medium text-ink hover:text-barn">
           <span>Financing</span>
           <span class="font-mono text-xs text-muted">04</span>
