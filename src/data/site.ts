@@ -32,7 +32,7 @@ export const PROJECT_LINKS = [
     href: '/residential-structures/',
     summary: 'Pole barns, garages, man caves & sports facilities',
     image: '/images/home/Residental-pole-barns-imgs.webp',
-    count: '29 Photos',
+    count: '33 Photos',
   },
   {
     index: '02',
@@ -41,7 +41,7 @@ export const PROJECT_LINKS = [
     href: '/commercial-structures/',
     summary: 'Industrial, warehouses, offices & steel frame buildings',
     image: '/images/home/commercial-home-page.jpg',
-    count: '36 Photos',
+    count: '39 Photos',
   },
   {
     index: '03',
@@ -50,7 +50,7 @@ export const PROJECT_LINKS = [
     href: '/agricultural-and-equestrian-structures/',
     summary: 'Horse stables, riding arenas, livestock & hay storage',
     image: '/images/home/aggicultural-gallery-1.jpg',
-    count: '9 Photos',
+    count: '10 Photos',
   },
   {
     index: '04',
@@ -219,7 +219,28 @@ export const TEAM = [
 ];
 
 export const GALLERIES = {
+  featured: [
+    { src: '/images/featured/tpb-dutch-rd-7.jpg', caption: 'Three-Bay Charcoal Event & Gathering Pole Barn with Cupola' },
+    { src: '/images/featured/bearss-front-edited.jpg', caption: 'Timber-Truss Equestrian Barn with Dual Lean-To Overhangs' },
+    { src: '/images/featured/img-8056.jpg', caption: 'White Board-and-Batten Commercial Retail Storefront with Gable Glass' },
+    { src: '/images/featured/z62-2466-edit.jpg', caption: 'Slate-Blue Post-Frame Garage on Raised Retaining Wall & Concrete Apron' },
+    { src: '/images/featured/z62-2482-edit-2.jpg', caption: 'White Steel-Lined Collector Garage Interior with Overhead Radiant Heat' },
+    { src: '/images/featured/img-7660.jpg', caption: 'Barn-Red & Charcoal Pole Barn with Cupola & Covered Side Lean-To' },
+    { src: '/images/featured/img-6614.jpg', caption: 'Multi-Bay Commercial Industrial Shop with Concrete Apron & Bollards' },
+    { src: '/images/featured/img-7002.jpg', caption: 'Steel-Lined Vintage Fire Apparatus Display Barn Interior' },
+    { src: '/images/featured/img-1449.jpg', caption: 'Two-Tone Wainscot Pole Barn with Cupola & Covered Entry Porch' },
+    { src: '/images/featured/img-7623.jpg', caption: 'Wrap-Around Covered Porch Pole Barn with Charcoal Wainscot' },
+    { src: '/images/featured/img-6586.jpg', caption: 'Two-Tone Residential Garage with Eyebrow Awning & Concrete Driveway' },
+    { src: '/images/featured/img-6692.jpg', caption: 'Poolside Entertainment Pole Barn with Covered Timber Patio' },
+    { src: '/images/featured/img-6701.jpg', caption: 'Finished Steel-Ceiling Woodworking Shop Interior with Dust Collection' },
+    { src: '/images/featured/img-6990.jpg', caption: 'Sage-Green Pole Barn with Barn-Red Standing-Seam Entry Porch' },
+    { src: '/images/featured/img-6552.jpg', caption: 'White & Black Trim Commercial Multi-Bay Storage Facility' },
+  ],
   residential: [
+    { src: '/images/featured/tpb-dutch-rd-7.jpg', caption: 'Three-Bay Charcoal Event & Gathering Pole Barn with Cupola' },
+    { src: '/images/featured/z62-2466-edit.jpg', caption: 'Slate-Blue Post-Frame Garage on Raised Retaining Wall' },
+    { src: '/images/featured/z62-2482-edit-2.jpg', caption: 'White Steel-Lined Collector Garage Interior' },
+    { src: '/images/featured/img-1449.jpg', caption: 'Two-Tone Wainscot Pole Barn with Cupola & Covered Porch' },
     { src: '/images/residential/residential-pole-barn-interior.jpg', caption: 'Residential Pole Barn Interior' },
     { src: '/images/residential/residential-gallery-4-img.webp', caption: 'Custom Residential Pole Barn Exterior' },
     { src: '/images/residential/residential-gallery-5.jpg', caption: 'Detached Post-Frame Garage' },
@@ -251,6 +272,9 @@ export const GALLERIES = {
     { src: '/images/residential/IMG_7685-scaled.jpg', caption: 'Recent Residential Build — Plate 29' },
   ],
   commercial: [
+    { src: '/images/featured/img-8056.jpg', caption: 'White Board-and-Batten Commercial Retail Storefront with Gable Glass' },
+    { src: '/images/featured/img-6614.jpg', caption: 'Multi-Bay Commercial Industrial Shop with Concrete Apron & Bollards' },
+    { src: '/images/featured/img-7002.jpg', caption: 'Steel-Lined Vintage Fire Apparatus Display Barn Interior' },
     { src: '/images/commercial/commercial-building.jpg', caption: 'Commercial Steel Structure' },
     { src: '/images/commercial/Manufacturing.jpg', caption: 'Manufacturing & Industrial Facility' },
     { src: '/images/commercial/office-building-1.jpg', caption: 'Commercial Office Building' },
@@ -289,6 +313,7 @@ export const GALLERIES = {
     { src: '/images/commercial/IMG_6550-scaled.jpg', caption: 'Recent Commercial Project — Plate 36' },
   ],
   agricultural: [
+    { src: '/images/featured/bearss-front-edited.jpg', caption: 'Timber-Truss Equestrian Barn with Dual Lean-To Overhangs' },
     { src: '/images/agricultural/Toledo-Pole-Barns-Bearss-Front.jpg', caption: 'Equestrian Facility Front Elevation' },
     { src: '/images/agricultural/commercial-gallery-3-1.jpg', caption: 'Agricultural Equipment & Hay Storage' },
     { src: '/images/agricultural/commercial-gallery-4-1.jpg', caption: 'Clear-Span Agricultural Barn' },

@@ -1,10 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ProjectGallery from '../components/ProjectGallery.astro';
 import FootprintVisualizer from '../components/FootprintVisualizer.astro';
 import FaqLedger from '../components/FaqLedger.astro';
 import TestimonialPlate from '../components/TestimonialPlate.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
-import { SITE, HOME_DIVISIONS, TESTIMONIALS } from '../data/site';
+import { SITE, HOME_DIVISIONS, GALLERIES, TESTIMONIALS } from '../data/site';
 import { FAQS, buildReviewNode } from '../data/seo';
 
 const tickerItems = [
@@ -237,12 +238,22 @@ const tickerItems = [
     </div>
   </section>
 
+  <!-- SIGNATURE PORTFOLIO GALLERY (All 15 Poster Photos) -->
+  <ProjectGallery
+    id="featured-builds"
+    index="02"
+    heading="Signature Toledo Pole Barns Builds"
+    intro="Completed residential garages, commercial storefronts, timber-truss equestrian barns, and finished steel interiors across Northwest Ohio."
+    items={GALLERIES.featured}
+    initialVisible={15}
+  />
+
   <!-- INTERACTIVE ARCHITECTURAL FOOTPRINT PLANNER -->
-  <FootprintVisualizer index="02" />
+  <FootprintVisualizer index="03" />
 
   <!-- AEO DIRECT-ANSWER FAQ LEDGER -->
   <FaqLedger
-    index="03"
+    index="04"
     heading="Pole Barn & Steel Building FAQ"
     intro="Straight answers on our framing methods, Greater Toledo service area, DIY material packages, and concrete slab coordination."
     items={FAQS.home}
