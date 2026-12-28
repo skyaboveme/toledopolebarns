@@ -32,7 +32,7 @@ import { SITE } from '../data/site';
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Toledo Pole Barns BBB Business Review"
-            class="inline-block opacity-90 hover:opacity-100 transition-opacity"
+            class="inline-block"
           >
             <img
               src={SITE.bbbSeal}
@@ -174,19 +174,11 @@ import { SITE } from '../data/site';
     </div>
   </div>
 
-  <!-- Aker-inspired monumental edge-to-edge architectural wordmark -->
+  <!-- Bottom Copyright & Coordinates Bar -->
   <div class="border-t border-rule-dark">
-    <div class="chassis-dark px-4 sm:px-6 lg:px-10 pt-6 pb-8">
-      <div
-        aria-hidden="true"
-        class="font-sans font-bold uppercase tracking-[-0.04em] leading-[0.88] text-[clamp(2.4rem,9.2vw,8.5rem)] text-paper/[0.06] select-none whitespace-nowrap overflow-hidden"
-      >
-        TOLEDO POLE BARNS
-      </div>
-      <div class="mt-6 pt-5 border-t border-rule-dark flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] text-paper/45">
-        <p>© Copyright Toledo Pole Barns. All Rights Reserved.</p>
-        <p>{SITE.coords} · Greater Toledo Area, Ohio</p>
-      </div>
+    <div class="chassis-dark px-6 lg:px-10 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-xs text-paper/55">
+      <p>© Copyright Toledo Pole Barns. All Rights Reserved.</p>
+      <p>{SITE.coords} · Greater Toledo Area, Ohio</p>
     </div>
   </div>
 </footer>
