@@ -21,25 +21,25 @@ const isProjectActive = PROJECT_LINKS.some((l) => l.href === active);
 
   <!-- Felt-inspired technical coordinate & yard strip -->
   <div class="hidden md:block border-b border-rule bg-chalk/70">
-    <div class="chassis px-6 lg:px-10 h-9 flex items-center justify-between font-mono text-xs uppercase tracking-[0.07em] text-muted">
-      <div class="flex items-center gap-4">
-        <span class="inline-flex items-center gap-2 text-ink">
+    <div class="chassis px-6 lg:px-10 h-9 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.06em] text-muted whitespace-nowrap">
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="hidden lg:inline-flex items-center gap-2 text-ink shrink-0">
           <span class="w-1.5 h-1.5 bg-barn inline-block"></span>
           {SITE.coords}
         </span>
-        <span class="text-rule">|</span>
-        <span>{SITE.region}</span>
-        <span class="hidden xl:inline text-rule">|</span>
-        <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" class="hidden xl:inline hover:text-barn transition-colors">
+        <span class="hidden lg:inline text-rule">|</span>
+        <span class="shrink-0">{SITE.region}</span>
+        <span class="hidden 2xl:inline text-rule">|</span>
+        <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" class="hidden 2xl:inline hover:text-barn transition-colors shrink-0">
           {SITE.fullAddress}
         </a>
       </div>
-      <div class="flex items-center gap-5">
-        <a href="/financing/" class="hover:text-barn transition-colors">Financing Options</a>
+      <div class="flex items-center gap-3.5 shrink-0">
+        <a href="/financing/" class="hover:text-barn transition-colors shrink-0">Financing</a>
         <span class="text-rule">|</span>
-        <a href={SITE.emailHref} class="hover:text-barn transition-colors">{SITE.email}</a>
+        <a href={SITE.emailHref} class="hover:text-barn transition-colors shrink-0">{SITE.email}</a>
         <span class="text-rule">|</span>
-        <a href={SITE.phoneHref} class="text-ink font-medium hover:text-barn transition-colors">
+        <a href={SITE.phoneHref} class="text-ink font-medium hover:text-barn transition-colors shrink-0">
           {SITE.phone}
         </a>
       </div>
